@@ -1,0 +1,43 @@
+<div class="sui-input-number-handler-wrap">
+  <a class="sui-input-number-handler sui-input-number-handler-up"
+    [ngClass]="{'sui-input-number-handler-up-disabled':disabledUp}"
+    (click)="numberUp($event)">
+    <span
+      class="sui-input-number-handler-up-inner"
+      (click)="$event.preventDefault();"
+    >
+      <svg suiIcon="caret-up"></svg>
+    </span>
+  </a>
+  <a
+    class="sui-input-number-handler sui-input-number-handler-down"
+    [ngClass]="{'sui-input-number-handler-down-disabled':disabledDown}"
+    (click)="numberDown($event)">
+    <span
+      class="sui-input-number-handler-down-inner"
+      (click)="$event.preventDefault();"
+    >
+      <svg suiIcon="caret-down"></svg>
+    </span>
+  </a>
+</div>
+<div class="sui-input-number-input-wrap">
+  <input class="sui-input-number-input"
+    #inputNumber
+    type="number"
+    [placeholder]="placeholder"
+    [disabled]="disabled"
+    [(ngModel)]="value"
+    [ngClass]="{'sui-input-invalid': model.touched && (invalid | async)}"
+    [attr.min]="suiMinValue"
+    [attr.max]="suiMaxValue"
+    [attr.step]="step"
+    autocomplete="off"
+    (blur)="blur.emit($event)">
+</div>
+<sui-form-error
+  *ngIf="model.touched && (invalid | async)"
+  [validationResults]="failures | async"
+  [errorMsgs]="errorMsgs"
+>
+</sui-form-error>

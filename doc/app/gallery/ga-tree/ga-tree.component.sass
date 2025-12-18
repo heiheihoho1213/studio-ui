@@ -1,0 +1,12 @@
+@import '../../styles/util'
+
+.sui-tree-node-toggle
+  @include flex-xy-center
+  min-width: 24px
+
+  .sui-icon
+    cursor: pointer
+    transition: transform .1s
+
+    &.expanded
+      transform: rotate(90deg)

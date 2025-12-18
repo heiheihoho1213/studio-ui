@@ -1,0 +1,66 @@
+<div
+  class="sui-select-container"
+  [attr.disabled]="disabled"
+  [class.open]="visible | async"
+  cdkOverlayOrigin
+  #trigger
+  #origin="cdkOverlayOrigin"
+  (click)="show()"
+>
+  <div class="sui-select-head" title="{{store.selectedLabel}}">
+    <div *ngIf="store.hasSelected" class="sui-select-label" [ngStyle]="labelStyle">{{store.selectedLabel | translate}}</div>
+    <div *ngIf="showPlaceholder" class="sui-select-placeholder">{{placeholder | translate}}</div>
+    <div class="sui-select-search">
+      <input
+        #inputElement
+        *ngIf="allowSearch"
+        (compositionstart)="isComposing = true"
+        (compositionend)="isComposing = false"
+        [(ngModel)]="searchFilter"
+      >
+    </div>
+    <span class="sui-select-icon">
+      <svg
+        class="sui-select-icon-arrow"
+        [ngClass]="{'sui-select-icon-hide': allowClear && store.hasSelected}"
+        suiIcon="angle-down"
+        size="sm"
+      ></svg>
+      <svg
+        *ngIf="allowClear && store.hasSelected"
+        class="sui-select-icon-remove"
+        suiIcon="cross-circle"
+        size="sm"
+        (click)="clear($event)"
+      ></svg>
+    </span>
+  </div>
+
+  <ng-template
+    cdkConnectedOverlay
+    cdkConnectedOverlayHasBackdrop
+    [cdkConnectedOverlayOrigin]="origin"
+    cdkConnectedOverlayBackdropClass="sui-select-backdrop"
+    (backdropClick)="hide()"
+    (detach)="hide()"
+    (positionChange)="onPositionChange($event)"
+    [cdkConnectedOverlayPositions]="positions"
+    [cdkConnectedOverlayWidth]="triggerWidth"
+    [cdkConnectedOverlayOpen]="visible | async"
+  >
+    <div
+      class="sui-select-options"
+      [style.width.px]="hostWidth"
+      [@dropdownAnimation]="direction"
+    >
+      <ng-container *ngIf="!searchFilter">
+        <template [ngTemplateOutlet]="optionAllComponent && optionAllComponent.template"></template>
+      </ng-container>
+      <sui-select-option-item
+        *ngFor="let option of optionListComponent | suiSelectOptionFilterPipe : searchFilter : searchKey"
+        [selectOption]="option"
+      ></sui-select-option-item>
+      <div *ngIf="!count" class="sui-select-option sui-select-no-option">{{'SUI.SELECT.NO_OPTIONS' | translate}}</div>
+    </div>
+  </ng-template>
+</div>

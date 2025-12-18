@@ -1,0 +1,479 @@
+// normal input
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="email"]
+  @include input-radius-box()
+  height: $input-height
+
+textarea
+  @include input-radius-box()
+  resize: none
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button
+  -webkit-appearance: none
+  -moz-appearance: none
+  margin: 0
+input[type="number"]
+  -moz-appearance: textfield
+
+::placeholder
+  color: $input-placeholder-color
+  opacity: 1
+
+// special input
+.input-checkbox,
+.input-radio
+  height: $input-height
+  display: inline-flex
+  align-items: center
+
+  input[type="radio"],
+  input[type="checkbox"]
+    margin-right: 4px
+    opacity: 0
+
+.input-message-error
+  color: red
+
+// 有addon的表单需要在右侧留出40px的padding，为addon留出位置
+.sui-form[addon]
+  padding-right: 2.5rem
+
+.sui-form-item
+  // 为addon定位
+  position: relative
+  display: flex
+  align-items: flex-start
+  margin-bottom: $form-item-margin-bottom
+  font-size: $input-base-size
+
+  > label
+    @include flex-align(center, flex-start)
+    flex: 0 1 auto
+    min-height: $input-height
+    padding-right: 1rem
+    text-align: left
+
+    .required-mark
+      margin-left: 2px
+      color: $brand-danger
+
+  &-body
+    flex: 1
+
+  &-text
+    @include flex-align(center, flex-start)
+    min-height: $input-height
+
+  &-with-error
+    margin-bottom: 4px
+
+  .sui-switch
+    line-height: $input-height
+
+.sui-form-item-addon
+  margin-left: .75rem
+  position: absolute
+  top: 50%
+  left: 100%
+  transform: translateY(-50%)
+
+.sui-input-group
+  display: flex
+  position: relative
+
+  input
+    flex-grow: 1
+
+    &:not(:first-child)
+      padding-left: 2rem
+
+    &:not(:last-child)
+      padding-right: 2rem
+
+  .sui-icon
+    position: absolute
+    top: 50%
+    transform: translateY(-50%)
+
+    &:first-child
+      left: .5rem
+
+    &:last-child
+      right: .5rem
+
+.sui-input,
+.sui-input-number
+  display: inline-block
+
+input[type="text"]:disabled,
+input[type="number"]:disabled,
+input[type="password"]:disabled,
+input[type="email"]:disabled,
+textarea:disabled
+  background: $input-disabled-bg-color
+  border-color: $input-disabled-border-color
+  color: $input-disabled-color
+
+input[type="checkbox"]:disabled
+  cursor: not-allowed
+  border-color: $input-disabled-border-color
+  background-color: $input-disabled-color
+
+input[type="radio"]:disabled
+  cursor: not-allowed
+  border-color: $input-disabled-border-color
+
+input:foucs
+  border-color: #ccc
+
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="email"],
+textarea
+  &.sui-input-invalid
+    border: 1px solid $input-error-border-color
+
+svg.sui-input-invalid-icon
+  fill: $input-error-border-color
+
+.sui-textarea
+  display: inline-block
+
+  textarea
+    width: 100%
+    height: 100%
+
+.sui-radio-btn-group
+  display: inline-block
+  border: 1px solid $input-border-color
+  border-radius: 4px
+
+  .sui-radio-item
+
+    &:not(:last-child) .input-radio
+      border-right: none
+
+    &:nth-child(2) .input-radio
+      border-radius: 0.25rem 0 0 0.25rem
+
+    &:last-child .input-radio
+      border-radius: 0 0.25rem 0.25rem 0
+
+    &:first-of-type .input-radio
+      border-top-left-radius: 0.25rem
+      border-bottom-left-radius: 0.25rem
+
+    .input-radio
+      height: 30px
+      display: inline-flex
+      align-items: center
+      padding: 0.5rem 2rem
+      background: $bg-button
+      vertical-align: top
+      white-space: nowrap
+      cursor: pointer
+
+      input[type="radio"]
+        display: none
+
+    &.selected
+
+      .input-radio
+        color: $text-inverse
+        background: $brand-primary
+        border-color: $brand-primary
+
+        svg
+          fill: $icon-light
+
+.sui-radio-group
+  &:not(.sui-radio-btn-group)
+    .input-radio
+      &:before
+        content: ""
+        position: relative
+        left: $input-base-size
+        display: inline-block
+        width: $input-base-size
+        height: $input-base-size
+        margin-left: -$input-base-size
+        border: 1px solid $input-border-color
+        border-radius: 50%
+        transition: border 0.15s ease-in-out
+
+    .sui-radio-item
+      &.disabled
+        .input-radio
+          cursor: not-allowed
+          color: $input-disabled-color
+
+          &:before
+            border-color: $input-disabled-border-color
+
+      &.selected
+        &.disabled
+          .input-radio
+            &:after
+              border-color: $input-disabled-border-color
+
+        .input-radio
+          position: relative
+
+          &:after
+            content: " "
+            position: absolute
+            left: 0
+            top: 50%
+            transform: translateY(-50%)
+            display: inline-block
+            width: $input-base-size
+            height: $input-base-size
+            border: 4px solid $brand-primary
+            border-radius: 50%
+            background-color: #fafafc
+
+.input-checkbox
+
+  &:before
+    content: ""
+    position: relative
+    left: $input-base-size
+    display: inline-block
+    width: $input-base-size
+    height: $input-base-size
+    margin-left: -$input-base-size
+    border: 1px solid $input-border-color
+    border-radius: 3px
+
+.sui-checkbox, .sui-checkbox-item
+
+  &.disabled
+    .input-checkbox
+      color: $input-disabled-color
+      cursor: not-allowed
+
+      &:before
+        border-color: $input-disabled-border-color
+
+  &.selected
+    &.disabled
+      .input-checkbox
+        &:after
+          border-color: $input-disabled-border-color
+          background-color: $input-disabled-color
+
+    .input-checkbox
+      position: relative
+
+      &:after
+        content: " "
+        position: absolute
+        left: 0
+        top: 50%
+        transform: translateY(-50%)
+        display: inline-block
+        width: $input-base-size
+        height: $input-base-size
+        border-radius: 3px
+        background-color: $brand-primary
+        background-size: 10px
+        background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+DQogIDxwb2x5Z29uIHN0eWxlPSJmaWxsOndoaXRlIiBwb2ludHM9IjEyLjMsMjcuNiAwLjcsMTYuMiA0LjcsMTIuMiAxMi4zLDE5LjggMjcuNyw0LjQgMzEuMyw4LjcgIi8+DQo8L3N2Zz4NCg==')
+        background-repeat: no-repeat
+        background-position: center
+
+  &.half-selected
+    &.disabled
+      .input-checkbox
+        &:after
+          border-color: $input-disabled-border-color
+          background-color: $input-disabled-color
+
+    .input-checkbox
+      position: relative
+
+      &:after
+        content: " "
+        position: absolute
+        left: 0
+        top: 50%
+        transform: translateY(-50%) translateX(3px)
+        display: inline-block
+        width: 8px
+        height: 8px
+        border-radius: 2px
+        background-color: $brand-primary
+        background-size: 10px
+
+// Input number
+
+@mixin handler-disabled
+  color: $input-disabled-color !important
+  cursor: not-allowed
+
+.sui-input-number
+  position: relative
+
+  &-handler
+    text-align: center
+    line-height: 0
+    height: 50%
+    overflow: hidden
+    color: $brand-primary
+    position: relative
+    transition: all 0.1s linear
+    display: block
+    width: 100%
+    font-weight: bold
+    &:active
+      background: $bg-main
+
+    &:hover &-up-inner,
+    &:hover &-down-inner
+
+      svg
+        fill: $brand-primary
+
+  &-handler-wrap
+    position: absolute
+    top: 1px
+    right: 1px
+    width: 1.5rem
+    height: calc(2rem - 2px)
+    opacity: 0
+    background: $input-bg-color
+    border-left: 1px solid $input-border-color
+    border-radius: 0 0.25rem 0.25rem 0
+    transition: opacity 0.24s linear 0.1s
+    z-index: 2
+
+  &:hover &-handler-wrap
+    opacity: 1
+
+  &-handler-wrap:hover &-handler
+    height: 40%
+
+  &-handler-up-inner,
+  &-handler-down-inner
+    line-height: 0.75rem
+    user-select: none
+    position: absolute
+    width: 1rem
+    height: 0.75rem
+    transition: all 0.1s linear
+    right: 0.25rem
+
+    svg
+      fill: $icon-default
+
+  &-handler-up
+    cursor: pointer
+
+    &-inner
+      top: 50%
+      margin-top: -6px
+
+      svg
+        margin-top: -2px
+
+    &:hover
+      height: 60% !important
+
+  &-handler-down
+    border-top: 1px solid $input-border-color
+    cursor: pointer
+
+    &-inner
+      top: 50%
+      margin-top: -6px
+
+      svg
+        margin-top: -1px
+
+    &:hover
+      height: 60% !important
+
+  &-input
+    width: 100%
+    -moz-appearance: textfield
+
+    input
+      margin: 0
+      padding: 0
+      display: inline-block
+
+  &-handler-down-disabled,
+  &-handler-up-disabled,
+    .sui-input-number-handler-down-inner,
+    .sui-input-number-handler-up-inner
+      @include handler-disabled
+
+.sui-input-number-disabled
+
+  .sui-input-number-handler-wrap
+    display: none
+
+// Form error
+
+.sui-form-error
+
+  li
+    font-size: $font-sm
+    line-height: 1.5
+    color: $brand-danger
+
+    &:first-child
+      margin-top: 2px
+
+.sui-switch
+  display: inline-block
+
+  &-inner
+    position: relative
+    display: inline-block
+    height: $input-switch-height
+    min-width: 40px
+    line-height: $input-switch-height - 2px
+    vertical-align: middle
+    border-radius: $input-switch-height / 2
+    border: 1px solid transparent
+    background-color: $input-disabled-color
+    cursor: pointer
+    transition: all 0.36s
+    user-select: none
+
+    &:after
+      position: absolute
+      width: $input-switch-height - 4px
+      height: $input-switch-height - 4px
+      left: 1px
+      top: 1px
+      border-radius: 18px
+      background-color: $bg-main
+      content: ""
+      cursor: pointer
+      transition: all 0.36s ease-in-out
+
+    &:active:after
+      width: 24px
+
+  &.selected
+
+    .sui-switch-inner
+      background-color: $brand-success
+
+      &:after
+        left: 100%
+        transform: translateX(-100%)
+        margin-left: -1px
+
+  &.disabled
+
+    .sui-switch-inner
+      opacity: 0.4
+
+      &:active:after
+        width: $input-switch-height - 4px

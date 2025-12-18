@@ -1,0 +1,16 @@
+<!--背景-->
+<div class="sui-modal-backdrop" (click)="backdropClose && close()"></div>
+
+<!--对话框-->
+<div class="sui-modal-dialog" [attr.size]="size">
+  <!--标题-->
+  <div class="sui-modal-title" *ngIf="title">
+    <div class="title">
+      {{title | translate}}
+    </div>
+    <svg suiIcon="cancel" size="sm" class="close" (click)="close()"></svg>
+  </div>
+  <div class="sui-modal-body">
+    <ng-template #modalBody></ng-template>
+  </div>
+</div>

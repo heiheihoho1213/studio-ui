@@ -1,0 +1,58 @@
+<h2>Tree</h2>
+
+<h3>Tree basic</h3>
+<section>
+  <sui-tree [dataSource]="data" [treeControl]="treeControl">
+    <sui-tree-node *suiTreeNodeDef="let node">
+      <div class="sui-tree-node-content">
+        <div suiTreeNodeToggle [style.visibility]="hasChildren(node) ? 'visible' : 'hidden'">
+          <svg suiIcon="caret-right" [class.expanded]="treeControl.isExpanded(node)"></svg>
+        </div>
+        {{node.name || node.workflowName}}
+      </div>
+      <div class="sui-tree-node-outlet" *ngIf="treeControl.isExpanded(node)">
+        <ng-container suiTreeNodeOutlet></ng-container>
+      </div>
+    </sui-tree-node>
+  </sui-tree>
+</section>
+
+<h3>Tree select</h3>
+<section>
+  <sui-tree [dataSource]="dataSelect" [treeControl]="treeControl">
+    <sui-tree-node *suiTreeNodeDef="let node">
+      <div class="sui-tree-node-content">
+        <div suiTreeNodeToggle [style.visibility]="hasChildren(node) ? 'visible' : 'hidden'">
+          <svg suiIcon="caret-right" [class.expanded]="treeControl.isExpanded(node)"></svg>
+        </div>
+        <sui-tree-select></sui-tree-select>
+        {{node.name || node.workflowName}}
+      </div>
+      <div class="sui-tree-node-outlet" *ngIf="treeControl.isExpanded(node)">
+        <ng-container suiTreeNodeOutlet></ng-container>
+      </div>
+    </sui-tree-node>
+  </sui-tree>
+</section>
+
+<h3>Tree lazy load</h3>
+<section>
+  <sui-tree #treelazyLoad [dataSource]="dataLazySubject" [treeControl]="treeLazyControl">
+    <sui-tree-node *suiTreeNodeDef="let node; let l = level">
+      <div class="sui-tree-node-content">
+        <div
+          suiTreeNodeToggle
+          [style.visibility]="hasChildren(node) ? 'visible' : 'hidden'"
+          (click)="onChildToggle(l, node)"
+        >
+          <svg suiIcon="caret-right" [class.expanded]="treeLazyControl.isExpanded(node)"></svg>
+        </div>
+        <sui-tree-select></sui-tree-select>
+        {{node.name || node.workflowName}}
+      </div>
+      <div class="sui-tree-node-outlet" *ngIf="treeLazyControl.isExpanded(node)">
+        <ng-container suiTreeNodeOutlet></ng-container>
+      </div>
+    </sui-tree-node>
+  </sui-tree>
+</section>

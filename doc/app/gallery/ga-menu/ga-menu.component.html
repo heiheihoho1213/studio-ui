@@ -1,0 +1,43 @@
+<h2>Message</h2>
+
+<h3>Basic</h3>
+<section>
+  <button suiBtn="primary" [suiMenuTrigger]="basicMenu">
+    Menu
+  </button>
+  <sui-menu #basicMenu>
+    <sui-menu-item>Dog</sui-menu-item>
+    <sui-menu-item>Fish</sui-menu-item>
+    <sui-menu-item>Cat</sui-menu-item>
+  </sui-menu>
+</section>
+
+<h3>Nested Menu</h3>
+<section>
+  <button suiBtn="primary" [suiMenuTrigger]="nestedMenu">
+    Nested Menu
+  </button>
+  {{chosen}}
+  <sui-menu #nestedMenu [placement]="placement">
+    <sui-menu-item [suiMenuTrigger]="skyMenu">Sky</sui-menu-item>
+    <sui-menu-item>Ground</sui-menu-item>
+    <sui-menu-item [suiMenuTrigger]="seaMenu">Sea</sui-menu-item>
+  </sui-menu>
+
+  <sui-menu #skyMenu>
+    <sui-menu-item [suiMenuTrigger]="birdMenu">Bird</sui-menu-item>
+    <sui-menu-item>Plane</sui-menu-item>
+    <sui-menu-item>Cloud</sui-menu-item>
+  </sui-menu>
+
+  <sui-menu #birdMenu>
+    <sui-menu-item (click)="choose('Parrot')">Parrot</sui-menu-item>
+    <sui-menu-item (click)="choose('Owl')">Owl</sui-menu-item>
+    <sui-menu-item (click)="choose('Sparrow')">Sparrow</sui-menu-item>
+  </sui-menu>
+
+  <sui-menu #seaMenu>
+    <sui-menu-item (click)="choose('Fish')">Fish</sui-menu-item>
+    <sui-menu-item (click)="choose('Boat')">Boat</sui-menu-item>
+  </sui-menu>
+</section>

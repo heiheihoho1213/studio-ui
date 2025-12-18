@@ -1,0 +1,70 @@
+<h2>Modal</h2>
+
+<h3>Size</h3>
+<section>
+  <button suiBtn="primary" (click)="openSmModal()">Small</button>
+  <button suiBtn="primary" (click)="openMdModal()">Middle</button>
+  <button suiBtn="primary" (click)="openLgModal()">Large</button>
+</section>
+
+<h3>Tips</h3>
+<section>
+  <button suiBtn="primary" (click)="openTipModal('info')">Info Tip</button>
+  <button suiBtn="success" (click)="openTipModal('success')">Success Tip</button>
+  <button suiBtn="warning" (click)="openTipModal('warning')">Warning Tip</button>
+  <button suiBtn="danger" (click)="openTipModal('error')">Error Tip</button>
+</section>
+
+<h3>Scroll</h3>
+<section>
+  <button suiBtn="primary" (click)="openScrollableModal()">Scrollable</button>
+</section>
+
+<h3>Confirm</h3>
+<section>
+  <button suiBtn="primary" (click)="openConfirmModal()">Open Confirm Modal</button>
+  <button suiBtn="danger" (click)="openConfirmDeleteModal()">Open Confirm Delete Modal</button>
+</section>
+
+<h3>Info</h3>
+<section>
+  <button suiBtn="primary" (click)="openInfoModal()">Open Info Modal</button>
+</section>
+
+<h3>Error</h3>
+<section>
+  <button suiBtn="primary" (click)="openErrorModal()">Open Error Modal</button>
+</section>
+
+<h3>Close Callback</h3>
+<section>
+  <button suiBtn="primary" (click)="openModalWithCloseCallback()">Close Callback</button>
+</section>
+
+<h3>Close by Backdrop</h3>
+<section>
+  <button suiBtn="primary" (click)="openModalWithBackdropClose()">Close by Backdrop</button>
+</section>
+
+<h3>Close with Confirm</h3>
+<section>
+  <button suiBtn="primary" (click)="openModalWithCloseConfirm()">Close with Confirm</button>
+</section>
+
+<h3>Data</h3>
+<section>
+  <p>为内部组件提供额外的数据</p>
+  <button suiBtn="primary" (click)="openModalWithData()">Data</button>
+</section>
+
+<h3>Injector</h3>
+<section>
+  <p>为内部组件提供额外的服务</p>
+  <button suiBtn="primary" (click)="openModalWithInjector()">Injector</button>
+</section>
+
+<h3>Multiple Modal</h3>
+<section>
+  <p>支持同时打开多个对话框</p>
+  <button suiBtn="primary" (click)="openMultipleModal()">Multiple Modal</button>
+</section>

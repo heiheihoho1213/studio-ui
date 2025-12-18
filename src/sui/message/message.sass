@@ -1,0 +1,39 @@
+@import '../../styles/util'
+
+.sui-message
+
+  &-notice
+    padding: 8px
+    text-align: center
+
+    &:first-child
+      margin-top: -8px
+
+  &-notice-content
+    padding: 8px 16px
+    border-radius: 0.25rem
+    background: transparentize($brand-primary, 0.2)
+    box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,.2)
+    display: inline-block
+    pointer-events: all
+    font-size: $font-md
+    color: white
+
+    svg
+      margin-right: 8px
+      vertical-align: text-top
+
+  &-success svg
+    fill: $brand-success
+
+  &-error svg
+    fill: $brand-danger
+
+  &-warning svg
+    fill: $brand-warning
+
+  &-info svg
+    fill: $brand-info
+
+  &-loading svg
+    fill: white

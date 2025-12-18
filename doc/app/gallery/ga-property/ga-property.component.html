@@ -1,0 +1,34 @@
+<h2>Property</h2>
+
+<h3>Property Overview</h3>
+<section>
+  <div *ngFor="let property of properties">
+    <sui-property
+      [icon]="property.icon"
+      [label]="property.label"
+      [value]="property.value"
+      [color]="property.color"
+      [link]="property.link"
+    ></sui-property>
+  </div>
+</section>
+
+<h3>Property Custom</h3>
+<section>
+  <sui-property label="自定义内容" icon="pile">
+    <div class="custom">
+      <a href="#">自定义内容</a>
+      <svg suiIcon="gear"></svg>
+    </div>
+  </sui-property>
+</section>
+
+<h3>Property Label Width</h3>
+<section>
+  <sui-property label="短标签" labelWidth="60px" value="5"></sui-property>
+  <sui-property label="短标签" labelWidth="60px" value="5"></sui-property>
+  <sui-property label="比较长的标签" labelWidth="100px" value="2018/07/13 11:21:50"></sui-property>
+  <sui-property label="比较长的标签" labelWidth="100px" value="2018/07/13 11:21:50"></sui-property>
+  <sui-property label="特别长的标签效果" labelWidth="160px" value="2018/07/13 11:21:50"></sui-property>
+  <sui-property label="特别长的标签效果" labelWidth="160px" value="2018/07/13 11:21:50"></sui-property>
+</section>

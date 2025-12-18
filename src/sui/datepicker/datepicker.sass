@@ -1,0 +1,65 @@
+@import './mixin'
+
+.sui-datepicker
+  display: inline-block
+  width: 100%
+
+  &-wrapper
+    display: inline-block
+    position: relative
+    height: 100%
+    width: 100%
+
+  &-input
+    @include input-radius-box
+    width: 100%
+    height: $input-height
+
+  &-icon
+    @include flex-xy-center
+    position: absolute
+    top: 0
+    right: 0.5rem
+    height: 100%
+    cursor: pointer
+
+    &:hover
+      svg
+        fill: $brand-primary
+
+    svg
+      fill: $icon-default
+
+  &-container
+    margin: 2px 0
+    border: 1px solid $border-light
+    border-radius: 0.25rem
+    overflow: hidden
+
+    .sui-calendar
+      border: none
+      border-radius: 0
+
+.sui-calendar
+
+  &-header
+    @include calendarPanelHeader
+
+  &-footer
+    border-top: 1px solid $border-default
+    line-height: 2rem
+    padding: 0 12px
+    background: $bg-main
+
+    &:empty
+      border-top: 0
+
+    &-btn
+      @include flex-align(center, space-between)
+      font-size: $font-sm
+
+      a
+        cursor: pointer
+
+        &:hover
+          text-decoration: underline

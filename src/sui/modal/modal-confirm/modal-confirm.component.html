@@ -1,0 +1,5 @@
+<div class="message">{{message | translate}}</div>
+<div class="sui-modal-foot">
+  <button suiBtn="default" (click)="cancel()">{{'SUI.MODAL.CANCEL' | translate}}</button>
+  <button [suiBtn]="type" (click)="confirm()">{{'SUI.MODAL.CONFIRM' | translate}}</button>
+</div>

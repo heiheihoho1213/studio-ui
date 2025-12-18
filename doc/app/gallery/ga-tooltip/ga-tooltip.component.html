@@ -1,0 +1,66 @@
+<h2>Tooltip</h2>
+
+<h3>Tooltip Positions</h3>
+<div class="position">
+  <div class="position-top">
+    <ng-container *ngFor="let top of topPositions">
+      <button
+        suiBtn="primary"
+        suiBtnOutline
+        suiTooltip="Tooltip"
+        [suiTooltipPlacement]="top"
+      >
+        {{top}}
+      </button>
+    </ng-container>
+  </div>
+
+  <div class="position-bottom">
+    <ng-container *ngFor="let bottom of bottomPositions">
+      <button
+        suiBtn="primary"
+        suiBtnOutline
+        suiTooltip="Tooltip"
+        [suiTooltipPlacement]="bottom"
+      >
+        {{bottom}}
+      </button>
+    </ng-container>
+  </div>
+
+  <div class="position-left">
+    <ng-container *ngFor="let left of leftPositions">
+      <button
+        suiBtn="primary"
+        suiBtnOutline
+        suiTooltip="Tooltip"
+        [suiTooltipPlacement]="left"
+      >
+        {{left}}
+      </button>
+    </ng-container>
+  </div>
+
+  <div class="position-right">
+    <ng-container *ngFor="let right of rightPositions">
+      <button
+        suiBtn="primary"
+        suiBtnOutline
+        suiTooltip="Tooltip"
+        [suiTooltipPlacement]="right"
+      >
+        {{right}}
+      </button>
+    </ng-container>
+  </div>
+</div>
+
+<h3>Tooltip Class</h3>
+<button
+  suiPopover
+  suiBtn="primary"
+  suiTooltip="Tooltip"
+  suiTooltipClass="ga-tooltip-custom"
+>
+  Class
+</button>

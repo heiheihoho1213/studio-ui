@@ -1,0 +1,53 @@
+@import '../../styles/util'
+
+.position
+  position: relative
+  width: 432px
+  height: 214px
+  margin-bottom: 2rem
+
+  .sui-btn
+    width: 120px
+    padding: 0.5rem 0
+
+  &-top
+    position: absolute
+    top: 0
+    left: 32px
+
+    .sui-btn:not(:last-of-type)
+      margin-right: 8px
+
+  &-bottom
+    position: absolute
+    bottom: 0
+    left: 32px
+
+    .sui-btn:not(:last-of-type)
+      margin-right: 8px
+
+  &-left
+    position: absolute
+    top: 48px
+    left: 0
+    display: flex
+    flex-direction: column
+
+    .sui-btn
+      margin-bottom: 8px
+
+  &-right
+    position: absolute
+    top: 48px
+    right: 0
+    display: flex
+    flex-direction: column
+
+    .sui-btn
+      margin-bottom: 8px
+
+::deep.ga-tooltip-custom
+  background: black
+  padding: 2rem
+  font-size: 1rem
+  opacity: 0.8

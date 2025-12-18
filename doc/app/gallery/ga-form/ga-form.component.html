@@ -1,0 +1,181 @@
+<h2>Form</h2>
+
+<h3>Regular Form</h3>
+<section>
+  <form #loginForm="ngForm" suiForm labelFlex="1" inputFlex="4" (ngSubmit)="login(loginForm.value)">
+    <sui-form-item label="Title">
+      <div suiFormItemText>This is a regular form</div>
+    </sui-form-item>
+    <sui-form-item label="Account">
+      <sui-input name="username" ngModel required [maxlength]="15" [disabled]="loginFormDisabled"></sui-input>
+    </sui-form-item>
+    <sui-form-item label="Password">
+      <sui-input name="password" type="password" ngModel required [disabled]="loginFormDisabled"></sui-input>
+    </sui-form-item>
+    <sui-form-item label="Company">
+      <sui-select
+        style="width:100px"
+        name="company"
+        ngModel
+        required
+        [disabled]="loginFormDisabled"
+      >
+        <sui-select-option
+          *ngFor="let company of companies"
+          [value]="company.name"
+        >
+          {{company.name | suiDefault }}
+        </sui-select-option>
+      </sui-select>
+    </sui-form-item>
+    <sui-form-item label="Subscribe">
+      <sui-switch name="subscribe" ngModel [disabled]="loginFormDisabled"></sui-switch>
+    </sui-form-item>
+    <sui-form-item>
+      <sui-checkbox name="agree" ngModel suiCompel [disabled]="loginFormDisabled">Agree To Terms</sui-checkbox>
+    </sui-form-item>
+    <sui-form-item>
+      <button suiBtn="primary" [disabled]="loginForm.invalid">Confirm</button>
+      <button suiBtn="primary" type="button" (click)="toggleLoginFormDisable()">Toggle Disable</button>
+    </sui-form-item>
+  </form>
+</section>
+
+<h3>Form with Default Value</h3>
+<section>
+  <form [formGroup]="userForm" class="user-form" suiForm labelFlex="1" inputFlex="4" addon (ngSubmit)="submit()">
+    <sui-form-item label="Name">
+      <sui-input
+        name="name"
+        [formControl]="userForm.controls['name']"
+        required
+      ></sui-input>
+    </sui-form-item>
+    <sui-form-item label="Email">
+      <sui-input
+        name="email"
+        email
+        [formControl]="userForm.controls['email']"
+        required
+      ></sui-input>
+    </sui-form-item>
+    <sui-form-item label="Age">
+      <sui-input-number
+        name="age"
+        [suiMinValue]="0"
+        [suiMaxValue]="120"
+        [step]="1"
+        [formControl]="userForm.controls['age']"
+        required
+      ></sui-input-number>
+    </sui-form-item>
+    <sui-form-item label="Note">
+      <sui-textarea
+        name="note"
+        maxlength="100"
+        placeholder="max length is 100"
+        [formControl]="userForm.controls['note']"
+      ></sui-textarea>
+    </sui-form-item>
+    <sui-form-item label="Hobbies">
+      <sui-checkbox-group
+        [formControl]="userForm.controls['hobbies']"
+        required
+      >
+        <sui-checkbox-item value="read">Read</sui-checkbox-item>
+        <sui-checkbox-item value="code">Code</sui-checkbox-item>
+      </sui-checkbox-group>
+    </sui-form-item>
+    <sui-form-item label="Sex">
+      <sui-radio-group
+        name="sex"
+        [formControl]="userForm.controls['sex']"
+        required
+      >
+        <sui-radio-item value="male">Male</sui-radio-item>
+        <sui-radio-item value="female">Female</sui-radio-item>
+      </sui-radio-group>
+    </sui-form-item>
+    <sui-form-item label="Color">
+      <sui-radio-group
+        name="color"
+        [formControl]="userForm.controls['color']"
+        required
+      >
+        <sui-radio-item value="red">Red</sui-radio-item>
+        <sui-radio-item value="blue">Blue</sui-radio-item>
+      </sui-radio-group>
+    </sui-form-item>
+    <sui-form-item label="Company">
+      <sui-select
+        style="width:100px"
+        placeholder="sui select example"
+        [formControl]="userForm.controls['company']"
+      >
+        <sui-select-option
+          *ngFor="let company of companies"
+          [value]="company.name"
+        >
+          {{company.name | suiDefault }}
+        </sui-select-option>
+      </sui-select>
+    </sui-form-item>
+    <sui-form-item>
+      <button suiBtn="primary" [disabled]="userForm.invalid">Confirm</button>
+      <button suiBtn="primary" type="button" (click)="toggleUserFormDisable()">Toggle Disable</button>
+    </sui-form-item>
+  </form>
+</section>
+
+<h3>Custom Error Messages</h3>
+<section>
+  <form suiForm>
+    <sui-form-item label="Name">
+      <sui-input name="name" ngModel required [errorMsgs]="{'required': 'GA.FORM.ERROR.NAME_REQUIRED'}"></sui-input>
+    </sui-form-item>
+  </form>
+</section>
+
+<h3>Extreme Form</h3>
+<section>
+  <form #loginForm="ngForm" suiForm labelFlex="1" inputFlex="4">
+    <sui-form-item label="One Long Name Title">
+      <div suiFormItemText>This is an extreme form with very very long text, just used to test long text performance</div>
+    </sui-form-item>
+    <sui-form-item label="Another Long Name title">
+      <sui-input name="long" ngModel required></sui-input>
+    </sui-form-item>
+  </form>
+</section>
+
+<h3>Custom Label</h3>
+<section>
+  <form #labelForm="ngForm" suiForm labelFlex="1" inputFlex="4">
+    <sui-form-item [labelTemplate]="labelTemplate" label="">
+      <ng-template #labelTemplate>
+        <sui-checkbox name="showInput" [(ngModel)]="showInput">Show input</sui-checkbox>
+      </ng-template>
+      <sui-input *ngIf="showInput" name="long" ngModel required></sui-input>
+    </sui-form-item>
+  </form>
+</section>
+
+<h3>File Upload</h3>
+<section>
+  <button suiBtn="primary" [(suiFileDialog)]="file">upload</button>
+  {{ file | json }}
+</section>
+
+<h3>Radio Button Group</h3>
+<section>
+  <sui-radio-group
+    suiRadioBtnGroup
+    name="button"
+    [(ngModel)]="button"
+  >
+    <sui-radio-item value="b1">btn 1</sui-radio-item>
+    <sui-radio-item value="b2">btn 2</sui-radio-item>
+    <sui-radio-item value="b3">btn 3</sui-radio-item>
+  </sui-radio-group>
+  <p>Active button: {{button}}</p>
+</section>

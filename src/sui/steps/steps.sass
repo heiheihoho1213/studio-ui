@@ -1,0 +1,31 @@
+@import '../../styles/util'
+
+.sui-step-item
+  .number
+    @include flex-align(center, center)
+    display: inline-flex
+    width: 32px
+    height: 32px
+    background-color: $bg-main-lighten
+    border-radius: 16px
+    color: $text-mute
+    font-size: 16px
+    margin-right: 8px
+
+  .text
+    font-size: $font-md
+    color: $text-mute
+
+  .sui-icon
+    margin: 0 16px
+    fill: $icon-default
+    vertical-align: middle
+    transform: rotate(90deg)
+
+.sui-step-active
+  .number
+    color: $text-inverse
+    background-color: $brand-primary
+
+  .text
+    color: $text-default

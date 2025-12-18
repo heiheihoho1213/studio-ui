@@ -1,0 +1,28 @@
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="overlayOrigin"
+  [cdkConnectedOverlayHasBackdrop]="hasBackdrop"
+  cdkConnectedOverlayBackdropClass="sui-popover-backdrop"
+  (backdropClick)="hide()"
+  (detach)="hide()"
+  (positionChange)="onPositionChange($event)"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayOpen]="visible | async"
+>
+  <div
+    class="sui-popover"
+    [ngClass]="classMap"
+    [@fadeAnimation]="''+visible"
+    (mouseenter)="mouseenterFloat()"
+    (mouseleave)="mouseleaveFloat()"
+  >
+    <div class="sui-popover-content">
+      <div class="sui-popover-arrow"></div>
+      <div class="sui-popover-inner">
+        <div class="sui-popover-inner-content">
+          <ng-content></ng-content>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

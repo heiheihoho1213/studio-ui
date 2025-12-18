@@ -1,0 +1,6 @@
+<div
+  class="sui-tooltip"
+  [ngClass]="tooltipClass"
+  [style.transform-origin]="transformOrigin"
+  [@state]="visibility"
+  (@state.done)="animationDone($event)">{{message}}</div>

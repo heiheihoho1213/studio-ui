@@ -1,0 +1,10 @@
+<input
+  type="hidden"
+  [(ngModel)]="value"
+>
+<span class="sui-switch-inner"></span>
+<sui-form-error
+  *ngIf="shouldValidate && (invalid | async)"
+  [validationResults]="failures | async"
+>
+</sui-form-error>

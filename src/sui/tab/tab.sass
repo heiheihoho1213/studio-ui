@@ -1,0 +1,94 @@
+$tab-height: 50px
+$tab-max-width: 200px
+
+.sui-tab
+  display: block
+
+  &-group
+    display: block
+
+  &-head
+    display: flex
+    flex-wrap: wrap
+
+    &-item
+      height: $tab-height
+      max-width: $tab-max-width
+      padding: 1rem 2rem
+      border-top-left-radius: .25rem
+      border-top-right-radius: .25rem
+      font-size: $font-md
+      color: $text-default
+      transition: all .2s
+      cursor: pointer
+      @include text-ellipsis
+
+      &:hover
+        color: $brand-primary
+
+        svg
+          fill: $brand-primary
+
+      &.active
+        color: $text-inverse
+
+        svg
+          fill: $icon-light
+
+      svg
+        fill: $icon-default
+        margin-right: 0.25rem
+        vertical-align: top
+
+    &-edit
+      margin-top: -0.5rem
+      margin-left: -1rem
+
+      input
+        @include input-radius-box
+        width: 100%
+
+      svg
+        margin-left: 4px
+        vertical-align: text-top
+
+        &:hover
+          fill: $brand-danger
+
+    &-custom
+      @include text-ellipsis
+
+    &-add
+      height: $tab-height
+      padding: 1rem 2rem
+
+      svg
+        fill: $icon-default
+        cursor: pointer
+
+        &:hover
+          fill: $brand-primary
+
+  &-body
+
+.sui-tab-head.card
+  background-color: $bg-tab
+
+  .sui-tab-head-item
+    border-bottom-width: 0 !important
+
+    &.active
+      background-color: $brand-primary
+
+.sui-tab-head.line
+
+  .sui-tab-head-item
+    border-bottom: 2px solid transparent
+
+    &.active
+      border-bottom: 2px solid $brand-primary
+      color: $text-default
+      font-weight: bold
+
+      svg
+        fill: $brand-primary

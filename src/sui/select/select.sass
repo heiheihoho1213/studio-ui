@@ -1,0 +1,125 @@
+.sui-select
+  display: inline-block
+  min-width: 100px
+
+  &-container
+    @include input-radius-box()
+    display: flex
+    position: relative
+    height: $input-height
+    width: 100%
+    padding: 5px 20px 5px 12px
+    background: $input-bg-color
+    border: 1px solid $input-border-color
+    -webkit-background-clip: padding-box
+    background-clip: padding-box
+    cursor: pointer
+
+    &:hover
+      outline: none
+
+    &.open
+      border: 1px solid $input-focus-color
+      outline: none
+
+  &-head
+    display: flex
+    align-items: center
+    overflow: hidden
+    padding-right: 8px
+
+    &:hover
+      .sui-select-icon
+        &-hide
+          display: none
+
+        &-remove
+          display: inline-block
+
+  &-icon
+    @include flex-xy-center
+    position: absolute
+    right: 8px
+
+    &-remove
+      display: none
+      cursor: pointer
+      animation: appear 0.2s ease-in-out
+      transition: transform 0.2s ease-in-out
+
+      &:hover
+        fill: $brand-primary
+
+  &-label,
+  &-placeholder
+    flex: 1
+    min-height: $input-height - .75rem
+    min-width: 0
+    user-select: none
+    overflow: hidden
+    text-overflow: ellipsis
+    white-space: nowrap
+
+  &-placeholder
+    color: $input-placeholder-color
+
+  &-search
+    position: absolute
+    top: 0
+    left: 0
+    height: 100%
+    width: 100%
+
+    input
+      height: 100%
+      width: 100%
+      padding: 0 28px 0 12px
+      background: 0 0
+      outline: 0
+      border-width: 0
+      border-radius: 4px
+      line-height: 1
+      font-size: 100%
+      color: $text-default
+
+  // 没有选项时，显示提示信息
+  &-options
+    @include input-radius-box()
+    width: 100%
+    min-height: $input-height
+    max-height: 250px
+    margin: 2px 0
+    padding: 0
+    background: $bg-main
+    border: 1px solid $input-border-color
+    overflow-x: hidden
+    overflow-y: auto
+    z-index: 1
+
+  &-option,
+  &-option-all
+    @include text-ellipsis()
+    display: block
+    line-height: 1.3
+    padding: 6px 12px
+    cursor: pointer
+
+    &:hover:not(&-disabled)
+      background: $bg-hover
+
+    &-disabled
+      cursor: not-allowed
+      color: $input-disabled-color
+
+  &-no-options
+    user-select: none
+
+  &-top &-head
+    svg
+      transform: rotate(180deg)
+
+.sui-select-container[disabled=true]
+  background: $input-disabled-bg-color
+  border-color: $input-disabled-border-color
+  color: $input-disabled-color
+  cursor: not-allowed

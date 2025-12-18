@@ -1,0 +1,20 @@
+$sui-tree-node-content-height: 40px
+$sui-tree-node-level-padding: 32px
+$sui-tree-node-widget-width: 24px
+
+.sui-tree
+  display: block
+
+.sui-tree-node-content
+  @include flex-align(center, flex-start)
+  min-height: $sui-tree-node-content-height
+  flex: 1
+  overflow: hidden
+  word-wrap: break-word
+
+.sui-tree-node-outlet
+  padding-left: $sui-tree-node-level-padding
+
+.sui-tree-select
+  @include flex-xy-center
+  width: $sui-tree-node-widget-width

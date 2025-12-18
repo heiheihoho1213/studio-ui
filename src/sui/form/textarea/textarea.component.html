@@ -1,0 +1,16 @@
+<textarea
+  placeholder="{{parsedPlaceholder | translate}}"
+  [(ngModel)]="value"
+  [ngClass]="{'sui-input-invalid': model.touched && (invalid | async)}"
+  [disabled]="disabled"
+  [maxlength]="maxlength"
+  [rows]="rows"
+  (focus)="focus.emit($event)"
+  (blur)="blur.emit($event)"
+></textarea>
+<sui-form-error
+  *ngIf="model.touched && (invalid | async)"
+  [validationResults]="failures | async"
+  [errorMsgs]="errorMsgs"
+>
+</sui-form-error>

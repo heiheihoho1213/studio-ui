@@ -1,0 +1,84 @@
+@import '../../styles/util'
+
+$bg-pagination: $bg-main
+
+.sui-pagination
+  @include flex-align(center, space-between)
+  margin: 20px 0
+  font-size: $font-md
+
+  .sui-select-container
+    height: 2rem
+    min-width: 64px
+    padding: 5px 12px
+    background: $bg-pagination
+
+  input[type="number"]
+    @include input-radius-box
+    height: 2rem
+    width: 2rem
+    padding: 5px 6px
+    background: $bg-pagination
+
+  &-body
+    @include flex-xy-center
+    padding: 0 0.5rem
+
+    > div:not(:last-child), > button, > input, > .sui-select
+      margin-right: 0.5rem
+
+  &-button
+    @include flex-xy-center
+    height: 2rem
+    line-height: 2rem
+    padding: 0 0.625rem
+    border-radius: 0.25rem
+    border: 1px solid $border-light
+    background: $bg-pagination
+    cursor: pointer
+
+    &.confirm
+      padding: 0 1.5rem
+      margin-left: 1rem
+
+    &:hover
+      color: $brand-primary
+
+      svg
+        fill: $brand-primary
+
+  &-nodes
+    display: flex
+    align-items: center
+    margin-left: 0.5rem
+
+  &-ellipsis
+    margin: 0 0.25rem
+
+    svg
+      fill: $icon-default
+
+  &-node
+    @include flex-xy-center
+    width: 2rem
+    height: 2rem
+    margin-right: 2px
+    border-radius: 0.25rem
+    border: 1px solid $border-light
+    background: $bg-pagination
+    cursor: pointer
+
+    &.active, &:hover
+      color: $brand-primary
+
+  &-size
+    @include flex-align(center, space-between)
+
+    .sui-select
+      margin-left: 4px
+
+  &-goto
+    @include flex-align(center, space-between)
+
+    input[type="number"]
+      margin: 0 4px

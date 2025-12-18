@@ -1,0 +1,9 @@
+<label class="input-checkbox">
+  <input
+    type="checkbox"
+    [(ngModel)]="value"
+    (ngModelChange)="updateCheckboxGroupValue()"
+    [disabled]="checkboxGroup.disabled"
+  >
+  <ng-content></ng-content>
+</label>

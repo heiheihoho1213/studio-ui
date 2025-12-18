@@ -1,0 +1,41 @@
+<div
+  class="sui-tab-head"
+  [class.line]="type === 'line'"
+  [class.card]="type === 'card'"
+>
+  <ng-template [cdkPortalOutlet]="titleTemplate"></ng-template>
+  <div
+    class="sui-tab-head-item"
+    *ngFor="let tab of allTabs; let index = index"
+    [class.active]="index === selectedIndex"
+    (click)="selectTab(tab, index, false)"
+  >
+    <!-- If there is a label template, use it. -->
+    <ng-template [ngIf]="tab.labelTemplate && !tab.custom">
+      <ng-template [cdkPortalOutlet]="tab.labelTemplate"></ng-template>
+    </ng-template>
+
+    <!-- If there is not a label template, fall back to the text label. -->
+    <ng-template [ngIf]="!tab.labelTemplate && !tab.custom">{{tab.labelText}}</ng-template>
+
+    <!-- Only for custom tab -->
+    <ng-template [ngIf]="tab.custom">
+      <div class="sui-tab-head-edit" *ngIf="tab.editing">
+        <input [(ngModel)]="tab.labelText" (dblclick)="cancelEditCustomTab(tab)">
+        <svg suiIcon="cancel" (click)="removeCustomTab(tab)"></svg>
+      </div>
+      <div class="sui-tab-head-custom" *ngIf="!tab.editing" (dblclick)="editCustomTab(tab)">
+        {{tab.labelText}}
+      </div>
+    </ng-template>
+  </div>
+  <div class="sui-tab-head-add" *ngIf="allowAddCustomTab">
+    <svg suiIcon="create" (click)="addCustomTab()"></svg>
+  </div>
+</div>
+<div class="sui-tab-body">
+  <ng-content></ng-content>
+  <sui-tab *ngFor="let customTab of customTabList" custom="true">
+    <ng-template [cdkPortalOutlet]="customTab" *suiTabPane></ng-template>
+  </sui-tab>
+</div>

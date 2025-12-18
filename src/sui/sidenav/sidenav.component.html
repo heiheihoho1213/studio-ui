@@ -1,0 +1,13 @@
+<ng-container *ngIf="sidenavHeadTemplate">
+  <ng-container *ngTemplateOutlet="sidenavHeadTemplate; context: context"></ng-container>
+</ng-container>
+<div class="sui-sidenav-title" *ngIf="sidenavTitle">{{sidenavTitle}}</div>
+<div class="sui-sidenav-body">
+  <ng-content></ng-content>
+  <ng-container *ngIf="sidenavTemplate">
+    <ng-container *ngTemplateOutlet="sidenavTemplate; context: context"></ng-container>
+  </ng-container>
+</div>
+<div class="sui-sidenav-foot" (click)="toggle()">
+  <svg suiIcon="nav"></svg>
+</div>

@@ -1,0 +1,41 @@
+<div class="sui-timepicker-content">
+  <div class="sui-timepicker-combobox">
+    <div class="sui-timepicker-select" *ngIf="allowHour" #hourListInstance>
+      <ul>
+        <ng-container *ngFor="let hour of hourList; let i = index">
+          <li
+            [ngClass]="hour.name"
+            [class.selected]="hour.index === selectedHour"
+            (click)="selectHour(hourListInstance, hour.index)"
+          >
+            {{hour.name}}
+          </li>
+        </ng-container>
+      </ul>
+    </div>
+    <div class="sui-timepicker-select" *ngIf="allowMinute" #minuteListInstance>
+      <ul>
+        <ng-container *ngFor="let minute of minuteList; let i = index">
+          <li
+            [ngClass]="minute.name"
+            [class.selected]="minute.index === selectedMinute"
+            (click)="selectMinute(minuteListInstance, minute.index)">
+            {{minute.name}}
+          </li>
+        </ng-container>
+      </ul>
+    </div>
+    <div class="sui-timepicker-select" *ngIf="allowSecond" #secondListInstance>
+      <ul>
+        <ng-container *ngFor="let second of secondList; let i = index">
+          <li
+            [ngClass]="second.name"
+            [class.selected]="second.index === selectedSecond"
+            (click)="selectSecond(secondListInstance, second.index)">
+            {{second.name}}
+          </li>
+        </ng-container>
+      </ul>
+    </div>
+  </div>
+</div>

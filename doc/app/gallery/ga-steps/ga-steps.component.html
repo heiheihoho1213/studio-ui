@@ -1,0 +1,10 @@
+<h2>Steps</h2>
+
+<h3>Object Options</h3>
+<sui-steps [current]="current">
+  <sui-step-item *ngFor="let step of steps">{{step}}</sui-step-item>
+</sui-steps>
+<div class="operation">
+  <button suiBtn="primary" (click)="prev()">上一步</button>
+  <button suiBtn="primary" (click)="next()">下一步</button>
+</div>

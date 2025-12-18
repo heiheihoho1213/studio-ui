@@ -1,0 +1,165 @@
+<h2>Select</h2>
+
+<h3>Single</h3>
+<h4>Object Options</h4>
+<section>
+  <sui-select
+    placeholder="sui select example"
+    [(ngModel)]="objectOption"
+  >
+    <sui-select-option
+      *ngFor="let option of objectOptions"
+      [value]="option.value"
+      [label]="option.label"
+      [disabled]="option.disabled"
+    >
+      {{option.label | suiDefault }}
+    </sui-select-option>
+  </sui-select>
+  <span>objectOption: {{objectOption | json}}</span>
+</section>
+<h4>String Options</h4>
+<section>
+  <sui-select
+    placeholder="sui select example"
+    [(ngModel)]="stringOption"
+  >
+    <sui-select-option *ngFor="let option of stringOptions" [value]="option">
+      {{option | suiDefault }}
+    </sui-select-option>
+  </sui-select>
+  <span>stringOption: {{stringOption | json}}</span>
+</section>
+
+<h3>Multiple</h3>
+<h4>Object Options</h4>
+<section>
+  <sui-select
+    placeholder="sui multiple select example"
+    mode="multiple"
+    allowClear="true"
+    [(ngModel)]="objectOptionMultiple"
+  >
+    <sui-select-option-all></sui-select-option-all>
+    <sui-select-option
+      *ngFor="let option of objectOptions"
+      [value]="option.value"
+      [label]="option.label"
+      [disabled]="option.disabled"
+    >
+      {{option.label | suiDefault}}
+    </sui-select-option>
+  </sui-select>
+  <span>objectOptionMultiple: {{objectOptionMultiple}}</span>
+</section>
+<h4>String Options</h4>
+<section>
+  <sui-select
+    placeholder="sui multiple select example"
+    mode="multiple"
+    allowClear="true"
+    [(ngModel)]="stringOptionMultiple"
+  >
+    <sui-select-option *ngFor="let option of stringOptions" [value]="option">
+      {{option | suiDefault}}
+    </sui-select-option>
+  </sui-select>
+  <span>stringOptionMultiple: {{stringOptionMultiple}}</span>
+</section>
+
+<h3>Search</h3>
+<h4>String Options</h4>
+<section>
+  <sui-select
+    class="search-select"
+    placeholder="Search for option"
+    allowSearch="true"
+    [(ngModel)]="searchOption"
+  >
+    <sui-select-option *ngFor="let option of stringOptions" [value]="option">
+      {{option | suiDefault }}
+    </sui-select-option>
+  </sui-select>
+  <span>searchOption: {{searchOption}}</span>
+</section>
+<h4>String Options Multiple</h4>
+<section>
+  <sui-select
+    class="search-select"
+    placeholder="Search for option multiple"
+    allowSearch="true"
+    mode="multiple"
+    allowClear="true"
+    [(ngModel)]="searchOptionMultiple"
+  >
+    <sui-select-option-all></sui-select-option-all>
+    <sui-select-option *ngFor="let option of stringOptions" [value]="option">
+      {{option | suiDefault }}
+    </sui-select-option>
+  </sui-select>
+  <span>searchOptionMultiple: {{searchOptionMultiple}}</span>
+</section>
+<h4>Object Options</h4>
+<section>
+  <sui-select
+    class="search-select"
+    placeholder="Search for option"
+    allowSearch="true"
+    searchKey="label"
+    [(ngModel)]="searchObjectOption"
+  >
+    <sui-select-option *ngFor="let option of objectOptions" [value]="option.value" [label]="option.label">
+      {{option.label | suiDefault }}
+    </sui-select-option>
+  </sui-select>
+  <span>searchObjectOption: {{searchObjectOption}}</span>
+</section>
+<h4>Object Options Multiple</h4>
+<section>
+  <sui-select
+    class="search-select"
+    placeholder="Search for option multiple"
+    allowSearch="true"
+    mode="multiple"
+    allowClear="true"
+    searchKey="label"
+    [(ngModel)]="searchObjectOptionMultiple"
+  >
+    <sui-select-option *ngFor="let option of objectOptions" [value]="option.value" [label]="option.label" [selected]="option.selected">
+      {{option.label | suiDefault }}
+    </sui-select-option>
+  </sui-select>
+  <span>searchObjectOptionMultiple: {{searchObjectOptionMultiple}}</span>
+</section>
+
+<h3>Go Top Options</h3>
+<section>
+  <sui-select
+    placeholder="sui select example"
+    placement="topRight"
+    [(ngModel)]="stringOption"
+  >
+    <sui-select-option *ngFor="let option of stringOptions" [value]="option">
+      {{option | suiDefault }}
+    </sui-select-option>
+  </sui-select>
+  <span>stringOption: {{stringOption | json}}</span>
+</section>
+
+<h3>Select with No Options</h3>
+<section>
+  <sui-select placeholder="empty options"></sui-select>
+</section>
+
+<h3>Disabled</h3>
+<section>
+  <sui-select
+    placeholder="disabled"
+    disabled="true"
+    [(ngModel)]="disabledOption"
+  >
+    <sui-select-option *ngFor="let option of disabledOptions" [value]="option">
+      {{option | suiDefault }}
+    </sui-select-option>
+  </sui-select>
+</section>

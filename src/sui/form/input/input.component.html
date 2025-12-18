@@ -1,0 +1,34 @@
+<div class="sui-input-group">
+  <svg
+    class="sui-input-addon"
+    *ngIf="prefix"
+    [suiIcon]="prefix"
+    [ngClass]="{'sui-input-invalid-icon': model.touched && (invalid | async)}"
+    (click)="clickPrefix.emit()"
+  ></svg>
+  <input
+    [type]="type"
+    placeholder="{{parsedPlaceholder | translate}}"
+    [(ngModel)]="value"
+    [ngClass]="{'sui-input-invalid': model.touched && (invalid | async)}"
+    [disabled]="disabled"
+    [readonly]="readonly"
+    [maxlength]="maxlength"
+    (input)="input.emit($event)"
+    (focus)="focus.emit($event)"
+    (blur)="blur.emit($event)"
+  >
+  <svg
+    class="sui-input-addon"
+    *ngIf="suffix"
+    [suiIcon]="suffix"
+    [ngClass]="{'sui-input-invalid-icon': model.touched && (invalid | async)}"
+    (click)="clickSuffix.emit()"
+  ></svg>
+</div>
+<sui-form-error
+  *ngIf="model.touched && (invalid | async)"
+  [validationResults]="failures | async"
+  [errorMsgs]="errorMsgs"
+>
+</sui-form-error>

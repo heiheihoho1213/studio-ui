@@ -1,0 +1,72 @@
+<h2>Tab</h2>
+
+<h3>Normal Tabs</h3>
+<section>
+  <div class="message">Current Selected Index: {{normalIndex}}</div>
+  <sui-tab-group [(selectedIndex)]="normalIndex">
+    <ng-template sui-tab-title>
+      <div class="title">
+        Hello Tabs
+      </div>
+    </ng-template>
+    <sui-tab label="Tab1">
+      Tab1 Content
+    </sui-tab>
+    <sui-tab label="Tab2">
+      Tab2 Content
+    </sui-tab>
+    <sui-tab>
+      <ng-template sui-tab-label>
+        ⭐
+      </ng-template>
+      Tab3 Content
+    </sui-tab>
+    <sui-tab>
+      <ng-template sui-tab-label>
+        <svg suiIcon="setting"></svg>
+        系统配置
+      </ng-template>
+      Tab4 Content
+    </sui-tab>
+    <sui-tab>
+      <ng-template sui-tab-label>
+        自定义系统配置长名称
+      </ng-template>
+      Tab4 Content
+    </sui-tab>
+  </sui-tab-group>
+</section>
+
+<h3>Customize Tabs</h3>
+<section>
+  <div class="message">Max custom tab number: 3</div>
+  <div class="message">Current Selected Index: {{customizeIndex}}</div>
+  <sui-tab-group
+    [(selectedIndex)]="customizeIndex"
+    [customTabComponent]="customTabComponent"
+    maxCustomTabNumber="3"
+  >
+    <sui-tab>
+      <ng-template sui-tab-label>
+        <svg suiIcon="setting"></svg>
+        系统配置
+      </ng-template>
+      Tab1 Content
+    </sui-tab>
+  </sui-tab-group>
+</section>
+
+<h3>Line Tabs</h3>
+<section>
+  <sui-tab-group [(selectedIndex)]="lineIndex" type="line">
+    <sui-tab label="Tab1">
+      Tab1 Content
+    </sui-tab>
+    <sui-tab label="Tab2">
+      Tab2 Content
+    </sui-tab>
+    <sui-tab label="Tab3">
+      Tab3 Content
+    </sui-tab>
+  </sui-tab-group>
+</section>

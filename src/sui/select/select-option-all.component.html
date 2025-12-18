@@ -1,0 +1,9 @@
+<ng-template>
+  <div class="sui-select-option-all" [class.sui-select-all-disabled]="disabled" (click)="clickHandler($event)">
+    <sui-checkbox [ngModel]="store.allSelected"></sui-checkbox>
+    <ng-content></ng-content>
+    <span *ngIf="!hasContent">
+      {{ 'SUI.SELECT.ALL' | translate }}
+    </span>
+  </div>
+</ng-template>

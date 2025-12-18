@@ -1,0 +1,15 @@
+<div class="tip-top">
+  <ng-container [ngSwitch]="type">
+    <svg *ngSwitchCase="'success'" suiIcon="check-circle" color="success" size="22px"></svg>
+    <svg *ngSwitchCase="'info'" suiIcon="info-circle" color="primary" size="22px"></svg>
+    <svg *ngSwitchCase="'error'" suiIcon="cross-circle" color="danger" size="22px"></svg>
+    <svg *ngSwitchCase="'warning'" suiIcon="exclamation-circle" color="warning" size="22px"></svg>
+  </ng-container>
+  <div class="tip-top-title">{{title | translate}}</div>
+</div>
+<div class="tip-message">{{message | translate}}</div>
+
+<div class="sui-modal-foot">
+  <button suiBtn="default" (click)="cancel()">{{'SUI.MODAL.CANCEL' | translate}}</button>
+  <button suiBtn="primary" (click)="confirm()">{{'SUI.MODAL.CONFIRM' | translate}}</button>
+</div>

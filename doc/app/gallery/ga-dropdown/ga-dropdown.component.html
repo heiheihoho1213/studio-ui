@@ -1,0 +1,68 @@
+<h2>Dropdown</h2>
+
+<h3>Dropdown Positions</h3>
+<section class="btn-group">
+  <div *ngFor="let position of positions">
+    <button
+      suiBtn="primary"
+      suiBtnOutline
+      [suiDropdownTrigger]="dropdown"
+    >
+      {{position}}
+    </button>
+    <sui-dropdown #dropdown [placement]="position">
+      <sui-dropdown-item>
+        DAG
+      </sui-dropdown-item>
+      <sui-dropdown-item>
+        度量值变化曲线
+      </sui-dropdown-item>
+      <sui-dropdown-item>
+        Executor物力资源使用
+      </sui-dropdown-item>
+      <sui-dropdown-item>
+        逻辑信息
+      </sui-dropdown-item>
+      <sui-dropdown-item>
+        任务配置
+      </sui-dropdown-item>
+      <sui-dropdown-item>
+        事件日志
+      </sui-dropdown-item>
+    </sui-dropdown>
+  </div>
+</section>
+
+<h3>Dropdown Arrow</h3>
+<section>
+  <button
+    class="dropdown-arrow"
+    suiBtn="primary"
+    [suiDropdownTrigger]="dropdownArrow"
+    (suiDropdownVisible)="onDropdownVisibleChange($event)"
+  >
+    添加图表
+    <svg suiIcon="angle-up" color="light"></svg>
+  </button>
+  {{visible}}
+  <sui-dropdown #dropdownArrow placement="bottomRight" customClass="my-dropdown">
+    <sui-dropdown-item>
+      DAG
+    </sui-dropdown-item>
+    <sui-dropdown-item>
+      度量值变化曲线
+    </sui-dropdown-item>
+    <sui-dropdown-item>
+      Executor物力资源使用
+    </sui-dropdown-item>
+    <sui-dropdown-item>
+      逻辑信息
+    </sui-dropdown-item>
+    <sui-dropdown-item>
+      任务配置
+    </sui-dropdown-item>
+    <sui-dropdown-item>
+      事件日志
+    </sui-dropdown-item>
+  </sui-dropdown>
+</section>

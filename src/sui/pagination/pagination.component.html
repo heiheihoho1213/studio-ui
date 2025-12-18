@@ -1,0 +1,39 @@
+<div class="sui-pagination-button" (click)="prev()">
+  <svg suiIcon="angle-left" size="sm"></svg>
+</div>
+<div class="sui-pagination-body">
+  <div class="sui-pagination-size" *ngIf="showSize">
+    <div>
+      {{ 'SUI.PAGINATION.SHOW_ROW_COUNT' | translate }}
+    </div>
+    <sui-select placement="top" [(ngModel)]="pageSize" (ngModelChange)="pageSizeChange()">
+      <sui-select-option *ngFor="let size of sizes" [value]="size">{{size}}</sui-select-option>
+    </sui-select>
+  </div>
+  <div class="sui-pagination-nodes">
+    <div *ngFor="let page of pages">
+      <div *ngIf="!isOmit(page)" class="sui-pagination-node" [class.active]="currentPage === page" (click)="goPage(page)">
+        {{ page }}
+      </div>
+      <div *ngIf="isOmit(page)" class="sui-pagination-ellipsis">
+        <svg suiIcon="ellipsis" size="lg"></svg>
+      </div>
+    </div>
+  </div>
+  <div class="sui-pagination-goto" *ngIf="showGoto">
+    <div>
+      {{ 'SUI.PAGINATION.GO_TO' | translate }}
+    </div>
+    <input type="number" [(ngModel)]="searchPage" (keyup.enter)="goPage(searchPage)">
+    <div>
+      {{ 'SUI.PAGINATION.GO_TO_PAGE' | translate }}
+    </div>
+    <div class="sui-pagination-button confirm" (click)="goPage(searchPage)">
+      {{ 'SUI.PAGINATION.CONFIRM' | translate }}
+    </div>
+  </div>
+</div>
+
+<div class="sui-pagination-button" (click)="next()">
+  <svg suiIcon="angle-right" size="sm"></svg>
+</div>

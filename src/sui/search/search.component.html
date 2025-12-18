@@ -1,0 +1,10 @@
+<input
+  type="text"
+  [(ngModel)]="model"
+  (keyup)="onKeyup($event)"
+  (keydown.enter)="search()"
+  placeholder="{{placeholder}}"
+>
+<div class="icon-btn" (click)="search()">
+  <svg suiIcon="search"></svg>
+</div>

@@ -1,0 +1,54 @@
+@import './mixin'
+
+.sui-datepicker-container
+
+  .sui-timepicker
+
+    &-inner
+      position: absolute
+      width: 100%
+      top: 34px
+      height: 200px
+      background-color: $bg-main
+      z-index: 1000
+
+    &-panel
+      z-index: 1000
+      position: absolute
+      width: 100%
+
+    &-content
+      display: inline-block
+      position: relative
+      outline: none
+      list-style: none
+      font-size: $font-md
+      text-align: left
+      background-color: $bg-main
+      background-clip: padding-box
+      border: none
+      line-height: 1.5
+      overflow: hidden
+      width: 100%
+
+    &-combobox
+      width: 100%
+
+    &-select
+      height: 100%
+      max-height: none
+      border-left: 1px solid $border-default
+
+      ul
+        margin: 0
+        padding: 0
+        width: 100%
+        max-height: 200px
+
+      li
+        padding: 0 0 0 12px
+
+      li:last-child:after
+        content: ''
+        height: 182px
+        display: block

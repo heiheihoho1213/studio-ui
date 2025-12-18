@@ -1,0 +1,11 @@
+<input
+  type="hidden"
+  [ngModel]="value"
+>
+<ng-content></ng-content>
+<sui-form-error
+  *ngIf="dirty && (invalid | async)"
+  [validationResults]="failures | async"
+  [errorMsgs]="errorMsgs"
+>
+</sui-form-error>

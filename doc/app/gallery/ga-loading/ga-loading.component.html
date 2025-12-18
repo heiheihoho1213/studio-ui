@@ -1,0 +1,31 @@
+<h2>Tab</h2>
+
+<h3>basic loading</h3>
+<div class="loading-block" [suiLoading]="loading">
+  <div>DIV</div>
+</div>
+
+<div class="loading-block" [suiLoading]="loading" suiLoadingHeight="100px">
+  <div>DIV</div>
+</div>
+
+<h3>Tab loading</h3>
+<section>
+  <sui-tab-group (selectedIndexChange)="tabChange($event)">
+    <sui-tab label="hello">
+      <div [suiLoading]="loading">
+        <span>hello</span>
+      </div>
+    </sui-tab>
+    <sui-tab label="world">
+      <div [suiLoading]="loading">
+        <span>world</span>
+      </div>
+    </sui-tab>
+    <sui-tab label="sui">
+      <div [suiLoading]="loading">
+        <span>sui</span>
+      </div>
+    </sui-tab>
+  </sui-tab-group>
+</section>

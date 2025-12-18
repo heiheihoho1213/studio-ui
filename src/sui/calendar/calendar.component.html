@@ -1,0 +1,49 @@
+<div class="sui-calendar">
+  <table class="sui-calendar-table" *ngIf="mode == 'year'">
+    <thead>
+      <tr>
+        <th class="sui-calendar-column-header" *ngFor="let min of listOfWeekName">
+          <span class="sui-fullcalendar-column-header-inner">{{min}}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody class="sui-calendar-body">
+      <tr *ngFor="let week of weeksCalendar">
+        <td
+          [attr.title]="day.title"
+          *ngFor="let day of week.days"
+          class="sui-calendar-cell"
+          [class.sui-calendar-disabled-cell-first-of-row]="day.firstDisabled"
+          [class.sui-calendar-disabled-cell-last-of-row]="day.lastDisabled"
+          [class.sui-calendar-disabled-cell]="day.disabled"
+          [class.sui-calendar-last-month-cell]="day.isLastMonth"
+          [class.sui-calendar-next-month-btn-day]="day.isNextMonth"
+          [class.sui-calendar-selected-day]="day.isSelectedDay"
+          [class.sui-calendar-today]="day.isCurrentDay"
+        >
+          <div class="sui-calendar-date" (click)="clickDay($event,day)">
+            {{day.number}}
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <table class="sui-calendar-month-panel-table" *ngIf="mode == 'month'">
+    <tbody class="sui-fullcalendar-month-panel-tbody">
+      <tr *ngFor="let quarter of quartersCalendar">
+        <td
+          *ngFor="let month of quarter"
+          [attr.title]="month.name"
+          class="sui-calendar-month-panel-cell"
+          [class.sui-calendar-month-panel-selected-cell]="month.isSelectedMonth"
+          [class.sui-calendar-month-panel-cell-disabled]="month.disabled"
+          [class.sui-calendar-month-panel-current-cell]="month.isCurrentMonth"
+        >
+          <div class="sui-calendar-month-panel-month" (click)="clickMonth($event,month)">
+            {{month.name}}
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,29 @@
+<h2>Button</h2>
+
+<h3>Default</h3>
+<section>
+  <button [suiBtn]="color" *ngFor="let color of btnColors">{{color}}</button>
+</section>
+
+<h3>Outlined</h3>
+<section>
+  <button [suiBtn]="color" suiBtnOutline *ngFor="let color of btnColors">{{color}}</button>
+</section>
+
+<h3>Disabled</h3>
+<section>
+  <button [suiBtn]="color" disabled *ngFor="let color of btnColors">{{color}}</button>
+</section>
+<section>
+  <button [suiBtn]="color" suiBtnOutline disabled *ngFor="let color of btnColors">{{color}}</button>
+</section>
+
+<h3>Small</h3>
+<section>
+  <button [suiBtn]="color" size="sm" *ngFor="let color of btnColors">{{color}}</button>
+</section>
+
+<h3>Large</h3>
+<section>
+  <button [suiBtn]="color" size="lg" *ngFor="let color of btnColors">{{color}}</button>
+</section>

@@ -1,0 +1,30 @@
+<div class="sui-sidenav-submenu-head" (click)="toggleOpen()" [class.active]="active" [style.padding-right.px]="headPaddingRight">
+  <svg class="icon" *ngIf="icon" [suiIcon]="icon" color="light"></svg>
+  <ng-container *ngIf="!sidenavTitleTemplate">
+    <div *ngIf="!collapsed" class="sui-sidenav-submenu-title">{{sidenavTitle}}</div>
+  </ng-container>
+  <ng-container *ngIf="sidenavTitleTemplate">
+    <ng-container *ngTemplateOutlet="sidenavTitleTemplate; context: context"></ng-container>
+  </ng-container>
+</div>
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="overlayOrigin"
+  [cdkConnectedOverlayHasBackdrop]="false"
+  (detach)="hide()"
+  (positionChange)="onPositionChange($event)"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayOpen]="visible | async"
+>
+  <div
+    class="sui-sidenav-submenu-children float"
+    [@showHide]="visible | async"
+    (mouseenter)="mouseenterFloat()"
+    (mouseleave)="mouseleaveFloat()"
+    >
+    <ng-container *ngTemplateOutlet="childrenTemplate; context: context"></ng-container>
+  </div>
+</ng-template>
+<ng-template #childrenTemplate>
+  <ng-content></ng-content>
+</ng-template>

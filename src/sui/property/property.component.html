@@ -1,0 +1,8 @@
+<svg class="sui-property-icon" *ngIf="icon" [suiIcon]="icon" size="md"></svg>
+<div class="sui-property-label" [class.with-icon]="icon" [style.min-width]="labelWidth">
+  {{ label }}:
+</div>
+<div class="sui-property-value" (click)="goToLink()" [class.link]="value && link">
+  <ng-container *ngIf="value; else custom">{{ value }}</ng-container>
+  <ng-template #custom><ng-content></ng-content></ng-template>
+</div>

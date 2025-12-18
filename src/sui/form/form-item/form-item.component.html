@@ -1,0 +1,11 @@
+<label class="form-label" [suiFlex]="_labelFlex" [title]="label">
+  <ng-container *ngIf="labelTemplate">
+    <ng-container *ngTemplateOutlet="labelTemplate"></ng-container>
+  </ng-container>
+  <ng-container *ngIf="!labelTemplate">
+    <span>{{label}}<span class="required-mark" *ngIf="required">*</span></span>
+  </ng-container>
+</label>
+<div class="sui-form-item-body" [suiFlex]="_inputFlex">
+  <ng-content></ng-content>
+</div>

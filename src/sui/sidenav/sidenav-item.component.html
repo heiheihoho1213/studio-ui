@@ -1,0 +1,9 @@
+<svg class="icon" *ngIf="icon" [suiIcon]="icon" color="light"></svg>
+<ng-container *ngIf="sidenavItemTemplate">
+  <ng-container *ngTemplateOutlet="sidenavItemTemplate; context: context"></ng-container>
+</ng-container>
+<ng-container *ngIf="!sidenavItemTemplate">
+  <div *ngIf="!collapsed" class="content">
+    <ng-content></ng-content>
+  </div>
+</ng-container>

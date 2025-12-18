@@ -1,0 +1,27 @@
+<h2>Breadcrumb</h2>
+
+<h3>Four Levels</h3>
+<section>
+  <sui-breadcrumb>
+    <sui-breadcrumb-item>
+      <a [routerLink]="['/gallery']">所有Application</a>
+    </sui-breadcrumb-item>
+    <sui-breadcrumb-item>
+      <a [routerLink]="['/gallery']">defaultApplication</a>
+    </sui-breadcrumb-item>
+    <sui-breadcrumb-item>
+      <a [routerLink]="['/gallery']">sjob_1001</a>
+    </sui-breadcrumb-item>
+    <sui-breadcrumb-item>TableScan</sui-breadcrumb-item>
+  </sui-breadcrumb>
+</section>
+
+<h3>With Icon</h3>
+<section>
+  <sui-breadcrumb>
+    <sui-breadcrumb-item>
+      <a [routerLink]="['/gallery']"><svg suiIcon="abstract"></svg>概览</a>
+    </sui-breadcrumb-item>
+    <sui-breadcrumb-item>流任务实时任务</sui-breadcrumb-item>
+  </sui-breadcrumb>
+</section>

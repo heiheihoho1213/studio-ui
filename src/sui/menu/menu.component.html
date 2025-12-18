@@ -1,0 +1,19 @@
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="overlayOrigin"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  cdkConnectedOverlayBackdropClass="sui-menu-backdrop"
+  (backdropClick)="hideMenu('click')"
+  (detach)="hideMenu()"
+  (positionChange)="onPositionChange($event)"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayOpen]="visible | async"
+>
+  <div
+    class="{{'sui-menu'}} {{customClass}} {{isSubmenu && 'sui-menu-submenu'}}"
+    [@dropdownAnimation]="direction"
+    (click)="clickMenu($event)"
+  >
+    <ng-content></ng-content>
+  </div>
+</ng-template>

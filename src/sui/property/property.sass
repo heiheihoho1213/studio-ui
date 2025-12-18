@@ -1,0 +1,38 @@
+.sui-property
+  @include flex-align(center, flex-start)
+
+  &-icon
+    margin-right: 8px
+    fill: $icon-default
+
+  &-label
+    min-width: 84px
+    margin-right: 10px
+    line-height: 20px
+    font-size: $font-md
+    color: $text-light
+
+    &.with-icon
+      min-width: 60px
+
+  &-value
+    line-height: 20px
+    font-size: $font-md
+    color: $text-default
+
+    &.link
+      color: $brand-primary
+      cursor: pointer
+      transition: color .3s
+
+      &:hover
+        text-decoration: underline
+
+@mixin sui-property-mixin($type, $color)
+  .sui-property-#{$type}
+
+    .sui-property-value
+      color: $color
+
+@include sui-property-mixin(danger, $brand-danger)
+@include sui-property-mixin(normal, $text-default)

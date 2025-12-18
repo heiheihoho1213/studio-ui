@@ -1,0 +1,13 @@
+<h2>Search</h2>
+
+<section>
+  <sui-search
+    [(ngModel)]="search"
+    (ngModelChange)="onModelChange()"
+    (searchEvent)="onSearchEvent()"
+    placeholder="输入Task名称"
+  ></sui-search>
+  <p>Search: {{search}}</p>
+  <p>ModelCount: {{modelCount}}</p>
+  <p>SearchCount: {{searchCount}}</p>
+</section>

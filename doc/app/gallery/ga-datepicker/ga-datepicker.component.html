@@ -1,0 +1,36 @@
+<h2>Datepicker</h2>
+
+<h3>Calendar</h3>
+<section>
+  <sui-calendar></sui-calendar>
+</section>
+
+<h3>Datepicker</h3>
+<section>
+  <sui-datepicker [(ngModel)]="date" format="yyyy-MM-dd" placeholder="please select"></sui-datepicker>
+  <div style="display: inline-block;">Date: {{date | date:'yyyy-MM-dd'}}</div>
+</section>
+
+<h3>Date Time picker</h3>
+<section>
+  <sui-datepicker [showTime]="true" [(ngModel)]="dateTime"></sui-datepicker>
+  <div style="display: inline-block;">Date time: {{dateTime | date:'yyyy-MM-dd HH:mm'}}</div>
+</section>
+
+<h3>Preset Datepicker</h3>
+<section>
+  <sui-datepicker [showTime]="true" [(ngModel)]="presetDateTime"></sui-datepicker>
+  <div style="display: inline-block;">Date time: {{presetDateTime | date:'yyyy-MM-dd HH:mm'}}</div>
+</section>
+
+<h3>Custom</h3>
+<section>
+  <sui-datepicker [showTime]="true" [(ngModel)]="customDateTime">
+    <ng-template sui-datepicker-content>
+      <button suiBtn="primary">
+        <svg suiIcon="calendar" color="light"></svg>
+      </button>
+    </ng-template>
+  </sui-datepicker>
+  <div style="display: inline-block;">Date time: {{customDateTime | date:'yyyy-MM-dd HH:mm'}}</div>
+</section>

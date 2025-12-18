@@ -1,0 +1,45 @@
+<h2>Sidenav</h2>
+
+<h3>Basic</h3>
+<section>
+  <sui-sidenav selectedKey="user" (selectChange)="selectChange($event)">
+    <sui-sidenav-item icon="user" key="user">
+      user
+    </sui-sidenav-item>
+    <sui-sidenav-submenu icon="configure" sidenavTitle="group" key="sub-group">
+      <sui-sidenav-item key="role">
+        role
+      </sui-sidenav-item>
+      <sui-sidenav-item key="group">
+        group
+      </sui-sidenav-item>
+    </sui-sidenav-submenu>
+    <sui-sidenav-submenu icon="compact" sidenavTitle="long submenu long submenu">
+      <sui-sidenav-item key="long">
+        long role long role long role
+      </sui-sidenav-item>
+    </sui-sidenav-submenu>
+  </sui-sidenav>
+</section>
+
+<h3>Group</h3>
+<section>
+  <sui-sidenav selectedKey="user" (selectChange)="selectChange($event)" sidenavTitle="分类菜单">
+    <sui-sidenav-item-group sidenavTitle="用户与权限">
+      <sui-sidenav-item icon="user" key="user">
+        用户
+      </sui-sidenav-item>
+      <sui-sidenav-item icon="configure" key="role">
+        角色
+      </sui-sidenav-item>
+      <sui-sidenav-item icon="compact" key="group">
+        组
+      </sui-sidenav-item>
+    </sui-sidenav-item-group>
+    <sui-sidenav-item-group sidenavTitle="产品">
+      <sui-sidenav-item icon="application" key="product">
+        产品
+      </sui-sidenav-item>
+    </sui-sidenav-item-group>
+  </sui-sidenav>
+</section>

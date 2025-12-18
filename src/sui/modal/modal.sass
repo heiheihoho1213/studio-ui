@@ -1,0 +1,115 @@
+@keyframes modalSlideInDown
+  from
+    transform: translate3d(0, -100%, 0)
+    visibility: visible
+
+  to
+    transform: translate3d(0, 0, 0)
+
+body.sui-modal-open
+  overflow: hidden
+
+  .sui-root
+    display: block
+    filter: blur(4px)
+
+.sui-modal,
+.sui-modal-backdrop
+  position: fixed
+  top: 0
+  bottom: 0
+  left: 0
+  right: 0
+
+.sui-modal
+  overflow: auto
+  padding-top: 4rem
+  padding-bottom: 4rem
+
+  // 注意：如果对话框高度超过视窗高度，fixed定位的backdrop会遮挡住滚动条
+  &-backdrop
+    background-color: transparentize(black, .6)
+
+  &-dialog
+    position: relative
+    margin-left: auto
+    margin-right: auto
+    background-color: $bg-main
+    border-radius: .25rem
+    animation: modalSlideInDown .3s
+
+    &[size="sm"]
+      width: 24rem
+
+    &[size="md"]
+      width: 32rem
+
+    &[size="lg"]
+      width: 48rem
+
+    &[size="xlg"]
+      width: 64rem
+
+  &-title
+    @include flex-xy-center
+    display: flex
+    padding: 1rem
+    border-top-left-radius: 0.25rem
+    border-top-right-radius: 0.25rem
+    border-bottom: 1px solid $border-default
+
+    .title
+      flex: 1
+      @include text-ellipsis
+
+    .close
+      cursor: pointer
+      transition: fill .2s
+      font-weight: bold
+      font-size: 1.5rem
+
+      &:hover
+        fill: $brand-danger
+
+  &-body
+    padding: 1rem
+
+  &-foot
+    @include flex-xy-center
+    margin-top: 2rem
+
+    button:not(:last-child)
+      margin-right: 1rem
+
+.sui-modal-content
+  padding: 0 1.5rem
+
+.sui-modal-confirm
+
+  .message
+    min-height: 7rem
+    white-space: pre-wrap
+    font-size: $font-md
+
+.sui-modal-tip
+
+  .tip
+
+    &-top
+      display: flex
+      align-items: center
+
+      &-title
+        font-weight: bold
+        margin-left: 16px
+
+    &-message
+      min-height: 68px
+      padding: 20px 0 0 38px
+      line-height: 20px
+      font-size: $font-md
+      white-space: pre-wrap
+      word-break: break-all
+
+  .sui-modal-foot
+    justify-content: flex-end

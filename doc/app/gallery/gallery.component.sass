@@ -1,0 +1,59 @@
+@import '../styles/util'
+
+\:host
+  display: block
+  height: 100vh
+  padding: 2rem
+  background: $bg-main
+  overflow: auto
+
+.head
+  display: flex
+  justify-content: space-between
+
+  .operations
+    @include flex-align(flex-start, flex-end)
+
+    > div
+      margin-left: 32px
+
+    .theme
+      @include flex-xy-center
+      height: 32px
+
+.theme-choice
+  @include flex-align(center, space-between)
+
+h1
+  margin-bottom: 3rem
+
+.container
+  display: flex
+
+ul.nav
+  padding-right: 1rem
+  width: 10rem
+
+  li
+    margin-bottom: 1rem
+
+    a.active
+      font-weight: bold
+
+.icon-btn
+  cursor: pointer
+
+  &:hover
+
+    .sui-icon
+      fill: $brand-primary
+
+\:host ::deep
+  ng-component
+    flex: 1
+
+  h2
+    margin-top: 0
+
+  section
+    margin-bottom: 1rem

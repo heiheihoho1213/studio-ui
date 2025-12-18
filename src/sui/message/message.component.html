@@ -1,0 +1,20 @@
+<div
+  class="sui-message-notice"
+  [@enterLeave]="message.state"
+  (mouseenter)="onEnter()"
+  (mouseleave)="onLeave()"
+>
+  <div class="sui-message-notice-content">
+    <div *ngIf="!message.html" class="sui-message-custom-content" [ngClass]="'sui-message-' + message.type">
+      <ng-container [ngSwitch]="message.type">
+        <svg *ngSwitchCase="'success'" suiIcon="circle"></svg>
+        <svg *ngSwitchCase="'info'" suiIcon="circle"></svg>
+        <svg *ngSwitchCase="'warning'" suiIcon="circle"></svg>
+        <svg *ngSwitchCase="'error'" suiIcon="circle"></svg>
+        <svg *ngSwitchCase="'loading'" suiIcon="loading" class="sui-rotate"></svg>
+      </ng-container>
+      <span>{{message.content}}</span>
+    </div>
+    <div *ngIf="message.html" [innerHTML]="message.html"></div>
+  </div>
+</div>

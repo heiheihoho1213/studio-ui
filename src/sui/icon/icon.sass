@@ -1,0 +1,17 @@
+.sui-icon
+  width: 1rem
+  height: 1rem
+  fill: $icon-default
+  transition: fill .2s
+
+@mixin sui-icon-mixin($type, $color)
+  .sui-icon-#{$type}
+    fill: $color
+
+@include sui-icon-mixin(danger, $brand-danger)
+@include sui-icon-mixin(primary, $brand-primary)
+@include sui-icon-mixin(warning, $brand-warning)
+@include sui-icon-mixin(success, $brand-success)
+@include sui-icon-mixin(info, $brand-info)
+@include sui-icon-mixin(light, $icon-light)
+@include sui-icon-mixin(white, white)

@@ -1,0 +1,41 @@
+<span
+  class="sui-timepicker"
+  cdkOverlayOrigin
+  #origin="cdkOverlayOrigin"
+  #trigger
+>
+  <input
+    readonly
+    class="sui-timepicker-input"
+    (click)="show()"
+    (blur)="onTouched()"
+    [value]="value | date:format"
+  >
+  <span class="sui-timepicker-icon" (click)="show()">
+    <svg suiIcon="clock"></svg>
+  </span>
+</span>
+<ng-template
+  cdkConnectedOverlay
+  cdkConnectedOverlayHasBackdrop
+  cdkConnectedOverlayBackdropClass="sui-timepicker-backdrop"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayOrigin]="origin"
+  (backdropClick)="hide()"
+  (detach)="hide()"
+  (positionChange)="onPositionChange($event)"
+  [cdkConnectedOverlayOpen]="visible | async"
+>
+  <div
+    class="sui-timepicker-panel"
+    [@dropdownAnimation]="direction"
+  >
+    <sui-timepicker-inner
+      [allowHour]="allowHour"
+      [allowMinute]="allowMinute"
+      [allowSecond]="allowSecond"
+      [(ngModel)]="value"
+      (ngModelChange)="onTimeChange()"
+    ></sui-timepicker-inner>
+  </div>
+</ng-template>

@@ -1,0 +1,14 @@
+<div
+  class="sui-table-sort-wrap"
+  [class.active]="order === 'asc'"
+  (click)="sort('asc')"
+>
+  <svg suiIcon="caret-up" size="sm"></svg>
+</div>
+<div
+  class="sui-table-sort-wrap"
+  [class.active]="order === 'desc'"
+  (click)="sort('desc')"
+>
+  <svg suiIcon="caret-down" size="sm"></svg>
+</div>

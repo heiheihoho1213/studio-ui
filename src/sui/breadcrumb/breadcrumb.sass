@@ -1,0 +1,33 @@
+.sui-breadcrumb
+  display: block
+  line-height: 1.5
+
+  &-item
+    display: inline-block
+
+    &:last-child .sui-breadcrumb-separator
+      display: none
+
+  &-link
+    font-size: $font-md
+    color: $text-default
+
+    a
+      color: $text-light
+      text-decoration: none
+      cursor: pointer
+
+      &:hover
+        text-decoration: underline
+
+      .sui-icon
+        vertical-align: text-bottom
+        margin-right: 4px
+        fill: $icon-default
+
+  &-separator
+
+    .sui-icon
+      vertical-align: middle
+      margin: 0 6px
+      fill: $icon-default

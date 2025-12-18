@@ -1,0 +1,100 @@
+<h2>Popover</h2>
+
+<h3>Popover Positions</h3>
+<div class="position">
+  <div class="position-top">
+    <ng-container *ngFor="let top of topPositions">
+      <button
+        suiBtn="primary"
+        suiBtnOutline
+        [suiPopoverTrigger]="suiPopoverPosition"
+      >
+        {{top}}
+      </button>
+      <sui-popover [placement]="top" #suiPopoverPosition>
+        <div class="content">
+          Popover content
+        </div>
+      </sui-popover>
+    </ng-container>
+  </div>
+
+  <div class="position-bottom">
+    <ng-container *ngFor="let bottom of bottomPositions">
+      <button
+        suiBtn="primary"
+        suiBtnOutline
+        [suiPopoverTrigger]="suiPopoverPosition"
+      >
+        {{bottom}}
+      </button>
+      <sui-popover [placement]="bottom" #suiPopoverPosition>
+        <div class="content">
+          Popover content
+        </div>
+      </sui-popover>
+    </ng-container>
+  </div>
+
+  <div class="position-left">
+    <ng-container *ngFor="let left of leftPositions">
+      <button
+        suiBtn="primary"
+        suiBtnOutline
+        [suiPopoverTrigger]="suiPopoverPosition"
+      >
+        {{left}}
+      </button>
+      <sui-popover [placement]="left" #suiPopoverPosition>
+        <div class="content">
+          Popover content
+        </div>
+      </sui-popover>
+    </ng-container>
+  </div>
+
+  <div class="position-right">
+    <ng-container *ngFor="let right of rightPositions">
+      <button
+        suiBtn="primary"
+        suiBtnOutline
+        [suiPopoverTrigger]="suiPopoverPosition"
+      >
+        {{right}}
+      </button>
+      <sui-popover [placement]="right" #suiPopoverPosition>
+        <div class="content">
+          Popover content
+        </div>
+      </sui-popover>
+    </ng-container>
+  </div>
+</div>
+
+<h3>Popover Click</h3>
+<button suiPopover suiBtn="primary" [suiPopoverTrigger]="suiPopoverClick">
+  Click
+</button>
+<sui-popover placement="top" trigger="click" #suiPopoverClick>
+  <div class="popover">
+    <div class="popover-content">
+      内容
+    </div>
+  </div>
+</sui-popover>
+
+<h3>Popover Content</h3>
+<button suiPopover suiBtn="success" [suiPopoverTrigger]="suiPopoverContent">
+  Content
+</button>
+<sui-popover placement="top" #suiPopoverContent>
+  <div class="popover">
+    <div class="popover-title">
+      标题
+    </div>
+    <div class="popover-content">
+      内容 <br>
+      内容
+    </div>
+  </div>
+</sui-popover>

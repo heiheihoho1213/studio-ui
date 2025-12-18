@@ -1,0 +1,20 @@
+<ng-template
+  [ngTemplateOutlet]="tableTemplate"
+  [ngTemplateOutletContext]="{$implicit: renderedData}"
+>
+</ng-template>
+<div *ngIf="!loading && empty" class="sui-table-no-content-slogan">
+  {{'SUI.TABLE.NO_CONTENT' | translate}}
+</div>
+<div *ngIf="loading" class="sui-table-loading">
+  <svg suiIcon="loading" class="sui-rotate"></svg>
+</div>
+<div *ngIf="!loading && !empty && hasPagination" class="sui-table-pagination">
+  <sui-pagination
+    [showSize]="paginationShowSize"
+    [showGoto]="paginationShowGoto"
+    [pagination]="pagination"
+    (paginationChange)="onPaginationChange($event)"
+    [pageSizes]="sizes"
+  ></sui-pagination>
+</div>

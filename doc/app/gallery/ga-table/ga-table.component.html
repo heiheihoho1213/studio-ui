@@ -1,0 +1,149 @@
+<h2>Table</h2>
+
+<h3>Normal Table</h3>
+<section>
+  <sui-search
+    [(ngModel)]="searchFilter"
+    (ngModelChange)="getFilteredData()"
+    placeholder="Search"
+  ></sui-search>
+  <sui-table
+    [suiTableData]="filteredData"
+    [suiTableFlex]="[1,1,1,2]"
+    [suiTableSizes]="[4, 8]"
+  >
+    <ng-template let-renderedTableData>
+      <sui-table-head>
+        <div>
+          ID
+          <sui-table-sort key="id"></sui-table-sort>
+          <sui-table-resize></sui-table-resize>
+        </div>
+        <div>
+          Name
+          <sui-table-sort key="name"></sui-table-sort>
+          <sui-table-resize></sui-table-resize>
+        </div>
+        <div>
+          Type
+          <sui-table-sort key="type"></sui-table-sort>
+          <sui-table-resize></sui-table-resize>
+        </div>
+        <div>
+          Description
+          <sui-table-sort key="desc"></sui-table-sort>
+        </div>
+      </sui-table-head>
+      <ng-container *ngFor="let datum of renderedTableData">
+        <sui-table-row>
+          <div>{{datum.id}}</div>
+          <div><strong>{{datum.name}}</strong></div>
+          <div>{{datum.type}}</div>
+          <div>{{datum.desc}}</div>
+        </sui-table-row>
+      </ng-container>
+    </ng-template>
+  </sui-table>
+</section>
+
+<h3>Backend Sort Table</h3>
+<section>
+  <sui-table
+    [suiTableData]="filteredData"
+    [suiTableFlex]="[1,1,1,2]"
+    [suiTableSizes]="[4, 8]"
+    [externalSort]="true"
+    (sortChange)="onSortChange($event)"
+  >
+    <ng-template let-renderedTableData>
+      <sui-table-head>
+        <div>
+          ID
+          <sui-table-sort key="id"></sui-table-sort>
+          <sui-table-resize></sui-table-resize>
+        </div>
+        <div>
+          Name
+          <sui-table-sort key="name"></sui-table-sort>
+          <sui-table-resize></sui-table-resize>
+        </div>
+        <div>
+          Type
+          <sui-table-sort key="type"></sui-table-sort>
+          <sui-table-resize></sui-table-resize>
+        </div>
+        <div>
+          Description
+          <sui-table-sort key="desc"></sui-table-sort>
+        </div>
+      </sui-table-head>
+      <ng-container *ngFor="let datum of renderedTableData">
+        <sui-table-row>
+          <div>{{datum.id}}</div>
+          <div><strong>{{datum.name}}</strong></div>
+          <div>{{datum.type}}</div>
+          <div>{{datum.desc}}</div>
+        </sui-table-row>
+      </ng-container>
+    </ng-template>
+  </sui-table>
+</section>
+
+<h3>Nesting Table</h3>
+<section>
+  <sui-table [suiTableData]="tableData" [suiTableFlex]="[1,1,1,2]">
+    <ng-template let-renderedTableData>
+      <sui-table-head>
+        <div>ID</div>
+        <div>Name</div>
+        <div>Type</div>
+        <div>Description</div>
+      </sui-table-head>
+      <ng-container *ngFor="let datum of renderedTableData">
+        <sui-table-row>
+          <sui-ga-table-id [(open)]="datum.showSublist">{{datum.id}}</sui-ga-table-id>
+          <div><strong>{{datum.name}}</strong></div>
+          <div>{{datum.type}}</div>
+          <div>{{datum.desc}}</div>
+        </sui-table-row>
+        <sui-ga-table-sublist *ngIf="datum.showSublist"></sui-ga-table-sublist>
+      </ng-container>
+    </ng-template>
+  </sui-table>
+</section>
+
+<h3>Empty Table</h3>
+<section>
+  <sui-table [suiTableFlex]="[1,1,1,2]">
+    <ng-template>
+      <sui-table-head>
+        <div>ID</div>
+        <div>Name</div>
+        <div>Type</div>
+        <div>Description</div>
+      </sui-table-head>
+    </ng-template>
+  </sui-table>
+</section>
+
+<h3>Loading</h3>
+<section>
+  <sui-table
+    [suiTableData]="loadingTableData"
+    [suiTableFlex]="[1,1,1,2]"
+    [loading]="loading"
+  >
+    <ng-template let-renderedTableData>
+      <sui-table-head>
+        <div>Name</div>
+        <div>Alias</div>
+      </sui-table-head>
+      <sui-table-row *ngFor="let datum of renderedTableData">
+        <div>{{datum.name}}</div>
+        <div>{{datum.alias}}</div>
+      </sui-table-row>
+    </ng-template>
+  </sui-table>
+  <button suiBtn="primary" *ngIf="!loading" (click)="startLoading()">Loading</button>
+  <button suiBtn="primary" *ngIf="loading" (click)="stopLoading()">Loaded</button>
+</section>

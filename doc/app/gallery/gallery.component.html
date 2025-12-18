@@ -1,0 +1,40 @@
+<div class="head">
+  <h1>GALLERY</h1>
+  <div class="operations">
+    <div class="theme icon-btn" [suiDropdownTrigger]="themeDropdown">
+      <svg suiIcon="theme" size="lg"></svg>
+    </div>
+    <sui-dropdown #themeDropdown placement="bottomRight">
+      <sui-dropdown-item *ngFor="let theme of themes" (click)="chooseTheme(theme)">
+        <div class="theme-choice">
+          {{theme.name}}
+          <svg suiIcon="check" *ngIf="currentTheme === theme.key"></svg>
+        </div>
+      </sui-dropdown-item>
+    </sui-dropdown>
+
+    <div>
+      <sui-radio-group
+        suiRadioBtnGroup
+        name="lang"
+        [(ngModel)]="currentLang"
+      >
+        <sui-radio-item value="{{lang}}" *ngFor="let lang of langs" (click)="changeLang(lang)">
+          {{ lang }}
+        </sui-radio-item>
+      </sui-radio-group>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <ul class="nav">
+    <li *ngFor="let nav of navs">
+      <a [routerLink]="[nav]" routerLinkActive="active">
+        {{nav | uppercase}}
+      </a>
+    </li>
+  </ul>
+
+  <router-outlet></router-outlet>
+</div>

@@ -1,0 +1,19 @@
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="overlayOrigin"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  cdkConnectedOverlayBackdropClass="sui-dropdown-backdrop"
+  (backdropClick)="hide()"
+  (detach)="hide()"
+  (positionChange)="onPositionChange($event)"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayOpen]="visible | async"
+>
+  <div
+    class="{{'sui-dropdown sui-dropdown-placement-'+placement}} {{customClass}}"
+    [@dropdownAnimation]="direction"
+    (click)="clickDropdown($event)"
+  >
+    <ng-content></ng-content>
+  </div>
+</ng-template>

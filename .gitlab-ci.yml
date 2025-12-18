@@ -1,0 +1,29 @@
+image: 172.16.1.99/frontend/studio-ui/build/studio-ui-10:latest
+before_script:
+  - echo "Namespace" $CI_PROJECT_NAMESPACE
+  - echo "Project" $CI_PROJECT_NAME
+
+stages:
+  - test
+
+build-aot:
+  stage: test
+  script:
+    - chmod +x buildprod.sh
+    - ./buildprod.sh
+  only:
+    - merge_requests
+  tags:
+    - k8s
+
+unit-test:
+  stage: test
+  script:
+    - echo "unit-test"
+    - cd /$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME
+    - cp -r /usr/src/app/node_modules /managability/studio-ui/node_modules
+    - npm run test:single
+  only:
+    - merge_requests
+  tags:
+    - k8s

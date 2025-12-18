@@ -1,0 +1,141 @@
+<span
+  class="sui-datepicker-wrapper"
+  (click)="show()"
+  cdkOverlayOrigin
+  #origin="cdkOverlayOrigin"
+  #trigger
+>
+  <ng-container *ngIf="!contentTemplate">
+    <input
+      readonly
+      class="sui-datepicker-input"
+      placeholder="{{placeholder | translate}}"
+      (blur)="onTouched()"
+      [value]="valueSource | date:format"
+    >
+    <span class="sui-datepicker-icon">
+      <svg suiIcon="close" *ngIf="valueSource && !required" (click)="clearCalendar($event)"></svg>
+      <svg suiIcon="calendar" *ngIf="!valueSource"></svg>
+    </span>
+  </ng-container>
+  <ng-container *ngIf="contentTemplate">
+    <ng-template [cdkPortalOutlet]="contentTemplate"></ng-template>
+  </ng-container>
+</span>
+<ng-template
+  cdkConnectedOverlay
+  cdkConnectedOverlayHasBackdrop
+  cdkConnectedOverlayBackdropClass="sui-datepicker-backdrop"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayOrigin]="origin"
+  (backdropClick)="hide()"
+  (detach)="hide()"
+  (positionChange)="onPositionChange($event)"
+  [cdkConnectedOverlayOpen]="visible | async"
+>
+  <div class="sui-datepicker-container" [@dropdownAnimation]="direction">
+    <div class="sui-datepicker-panel">
+      <div class="sui-calendar-header">
+        <div style="position: relative;" *ngIf="mode !== 'time'">
+          <a class="sui-calendar-header-prev-year-btn" (click)="preYear()"></a>
+          <a class="sui-calendar-header-prev-month-btn" (click)="preMonth()"></a>
+          <span class="sui-calendar-header-ym-select">
+            <a class="sui-calendar-header-month-select" (click)="changeMonthView()">{{showMonth + 1}}</a>
+            <a class="sui-calendar-header-year-select" (click)="changeDecadeView($event)">{{showYear}}</a>
+          </span>
+          <a class="sui-calendar-header-next-month-btn" (click)="nextMonth()"></a>
+          <a class="sui-calendar-header-next-year-btn" (click)="nextYear()"></a>
+        </div>
+        <div style="position: relative;" *ngIf="mode === 'time'">
+          <span class="sui-calendar-header-my-select">
+            <a class="sui-calendar-header-year-select">{{selectedYear}}</a>
+            <a class="sui-calendar-header-month-select">{{showMonth + 1}}</a>
+            <a class="sui-calendar-header-day-select">{{selectedDate}}</a>
+          </span>
+        </div>
+        <div class="sui-calendar-month-panel" *ngIf="mode === 'month'">
+          <div>
+            <div class="sui-calendar-month-panel-header">
+              <a class="sui-calendar-month-panel-header-prev-year-btn" (click)="preYear()"></a>
+              <a class="sui-calendar-month-panel-header-year-select" (click)="changeDecadeView($event)">
+                <span class="sui-calendar-month-panel-header-year-select-content">{{showYear}}</span>
+                <span class="sui-calendar-month-panel-header-year-select-arrow">x</span>
+              </a>
+              <a class="sui-calendar-month-panel-header-next-year-btn" (click)="nextYear()"></a>
+            </div>
+            <div class="sui-calendar-month-panel-body">
+              <sui-calendar
+                [clearTime]="!showTime"
+                (clickDayChange)="clickDay($event)"
+                (clickMonthChange)="clickMonth($event)"
+                [showMonth]="showMonth"
+                [showYear]="showYear"
+                [value]="value"
+                [mode]="'month'"
+              >
+              </sui-calendar>
+            </div>
+          </div>
+        </div>
+        <div class="sui-calendar-year-panel" *ngIf="mode === 'decade'">
+          <div>
+            <div class="sui-calendar-year-panel-header">
+              <a class="sui-calendar-year-panel-header-prev-decade-btn" (click)="preDecade()"></a>
+              <a class="sui-calendar-year-panel-header-decade-select">
+                <span class="sui-calendar-year-panel-header-decade-select-content">{{startDecade}}-{{startDecade + 9}}</span>
+                <span class="sui-calendar-year-panel-header-decade-select-arrow">x</span>
+              </a>
+              <a class="sui-calendar-year-panel-header-next-decade-btn" (click)="nextDecade()"></a>
+            </div>
+            <div class="sui-calendar-year-panel-body">
+              <table class="sui-calendar-year-panel-table" cellspacing="0" role="grid">
+                <tbody class="sui-calendar-year-panel-tbody">
+                  <tr *ngFor="let tr of yearPanel">
+                    <ng-template ngFor let-td [ngForOf]="tr">
+                      <td class="sui-calendar-year-panel-cell sui-calendar-year-panel-last-decade-cell" *ngIf="td=='start'">
+                        <a class="sui-calendar-year-panel-year" (click)="preDecade()">{{startDecade - 1}}</a>
+                      </td>
+                      <td *ngIf="(td!='start')&&(td!='end')" class="sui-calendar-year-panel-cell" [ngClass]="{'sui-calendar-year-panel-selected-cell':(startDecade+td==showYear)}">
+                        <a class="sui-calendar-year-panel-year" (click)="setShowYear(startDecade+td,$event)">{{startDecade + td}}</a>
+                      </td>
+                      <td class="sui-calendar-year-panel-cell sui-calendar-year-panel-next-decade-cell" *ngIf="td=='end'">
+                        <a class="sui-calendar-year-panel-year" (click)="nextDecade()">{{startDecade + 10}}</a>
+                      </td>
+                    </ng-template>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <sui-timepicker-inner
+        [ngModel]="valueSource"
+        (ngModelChange)="changeTime($event)"
+        *ngIf="showTime && (mode === 'time')"
+      ></sui-timepicker-inner>
+
+      <div class="sui-calendar-calendar-body">
+        <sui-calendar
+          [clearTime]="!showTime"
+          [disabledDate]="disabledDate"
+          (clickDayChange)="clickDay($event)"
+          (clickMonthChange)="clickMonth($event)"
+          [showMonth]="showMonth"
+          [showYear]="showYear"
+          [value]="value"
+          [mode]="'year'"
+        ></sui-calendar>
+      </div>
+
+      <div class="sui-calendar-footer">
+        <span class="sui-calendar-footer-btn">
+          <a class="sui-datetoday-btn" (click)="changeToToday()">{{ (showTime ? 'SUI.DATEPICKER.THIS_MOMENT' : 'SUI.DATEPICKER.TODAY') | translate }}</a>
+          <a class="sui-datetime-picker-btn" (click)="changeTimeView($event)" *ngIf="(mode !== 'time')&&showTime">{{ 'SUI.DATEPICKER.CHOOSE_TIME' | translate }}</a>
+          <a class="sui-datetime-picker-btn" (click)="changeYearView($event)" *ngIf="(mode === 'time')&&showTime">{{ 'SUI.DATEPICKER.CHOOSE_DATE' | translate }}</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</ng-template>
